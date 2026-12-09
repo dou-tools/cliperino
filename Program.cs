@@ -22,7 +22,9 @@ static class Program
             Updater.FinishPendingUpdate(args);
             Updater.SyncInstalledVersion();
         }
-        Lang.Use(AppSettings.Load().Language);
+        var settings = AppSettings.Load();
+        Lang.Use(settings.Language);
+        Theme.Apply(settings.Theme);
         using var mutex = new Mutex(true, @"Local\Cliperino.SingleInstance", out var isFirstInstance);
         if (!isFirstInstance)
         {

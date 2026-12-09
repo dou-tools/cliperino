@@ -49,10 +49,12 @@ More answers in the [FAQ on the website](https://cliperino.lostdou.dev/en/#faq).
 - The tray icon changes color depending on the state: 🔴 recording, ⚪ off, 🟠 detecting or saving.
 - **Ctrl+Alt+F10** saves the last N seconds to `Videos\Cliperino`, in a subfolder per game (`Videos\Cliperino\VALORANT`, `Videos\Cliperino\cs2`…) if the game is open. Each game can have its own name (for example `THE FINALS` instead of `Discovery.exe`), used for the folder, the tray and the notice. Clicking the notification opens the editor so you can trim it.
 - From the tray menu you can turn instant replay on or off, save a clip, edit a clip, open the folder and open **Settings**.
-- **Settings** has three tabs:
-  - **Capture:** live preview of what's being recorded, duration, mode, games (with their names), monitor, FPS, audio, microphone, shortcut, notice, folder, whether each game gets its own folder and an optional space limit: above it, the oldest clips go to the Recycle Bin. It only counts the files Cliperino named (`Cliperino_*.mp4`), so a clip you rename is never removed.
-  - **Advanced:** encoder, format (H.264 or HEVC), quality and audio offset. Quality can be Low, Balanced or High, and the bitrate is worked out from the monitor, FPS and format; with Custom you set it yourself. If the graphics card can't record HEVC, Cliperino uses H.264 and lets you know.
-  - **Extras:** start with Windows, updates, language (Spanish or English, defaults to the Windows language), version and links to the project. When a new version is out, Cliperino shows what's new before updating: it takes the text of the GitHub release and, if it has `EN:` and `ES:` sections, shows the one in the app's language.
+- **Settings** has five tabs:
+  - **Capture:** live preview of what's being recorded, duration, mode, games (with their names), monitor and FPS.
+  - **Audio:** the PC sound (everything or just the game), the microphone and the audio offset.
+  - **Clips:** shortcut, notice, folder, whether each game gets its own folder and an optional space limit: above it, the oldest clips go to the Recycle Bin. It only counts the files Cliperino named (`Cliperino_*.mp4`), so a clip you rename is never removed.
+  - **Advanced:** encoder, format (H.264 or HEVC) and quality. Quality can be Low, Balanced or High, and the bitrate is worked out from the monitor, FPS and format; with Custom you set it yourself. If the graphics card can't record HEVC, Cliperino uses H.264 and lets you know.
+  - **Extras:** start with Windows, updates, language (Spanish or English, defaults to the Windows language), theme (light, dark or the Windows one), version and links to the project. When a new version is out, Cliperino shows what's new before updating: it takes the text of the GitHub release and, if it has `EN:` and `ES:` sections, shows the one in the app's language.
 - The preview in the Capture tab only runs while that tab is visible. If you change the monitor, the mode or the games, it shows how it will look before you save, without stopping the recording.
 
 <img src="web/img/en/settings.webp" width="760" alt="Settings window with the live preview">
