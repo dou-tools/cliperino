@@ -7,7 +7,7 @@ from pathlib import Path
 SITE = "https://cliperino.lostdou.dev/"
 PAGES = {"index.html": "index.html", "privacidad.html": "privacy.html", "terminos.html": "terms.html"}
 LOCALES = {"es": "es_AR", "en": "en_US"}
-DOWNLOAD = "https://github.com/dou-tools/cliperino/releases/latest/download/Cliperino-Setup.exe"
+DOWNLOAD = "https://apps.microsoft.com/detail/9nvjqgs55ljl"
 APP = {
     "es": {
         "description": "Repetición instantánea gratis para Windows: graba en segundo plano y guarda los últimos segundos de tu partida con un atajo. Sin cuenta, para cualquier GPU y con clips listos para Discord.",
