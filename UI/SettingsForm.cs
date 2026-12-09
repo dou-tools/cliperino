@@ -24,12 +24,17 @@ sealed class SettingsForm : Form
 
     const string RepoUrl = "https://github.com/dou-tools/cliperino";
     const string TwitterUrl = "https://x.com/nosoylostdou";
-    static readonly Size PreviewSize = new(480, 270);
+    const int FieldWidth = 360;
+    const int VisibleGames = 5;
+    static readonly Size PreviewSize = new(448, 252);
 
     readonly AppSettings s;
     readonly Func<CaptureChoice, PreviewSource> previewSource;
-    readonly TabControl tabs = new();
-    readonly PictureBox preview = new() { Size = PreviewSize, SizeMode = PictureBoxSizeMode.Zoom, BackColor = Color.Black };
+    readonly TabStrip tabs = new() { Dock = DockStyle.Fill };
+    readonly Panel content = new() { Margin = new Padding(0, 12, 0, 0) };
+    readonly List<Control> pages = [];
+    readonly List<TableLayoutPanel> grids = [];
+    readonly PictureBox preview = new() { Size = PreviewSize, SizeMode = PictureBoxSizeMode.Zoom, BackColor = Theme.PreviewBackground };
     readonly Label previewCaption = new() { AutoSize = true, MaximumSize = new Size(PreviewSize.Width, 0), ForeColor = SystemColors.GrayText };
     readonly System.Windows.Forms.Timer captionTimer = new() { Interval = 1000 };
     LivePreview? livePreview;
@@ -38,29 +43,29 @@ sealed class SettingsForm : Form
 
     readonly NumericUpDown seconds = Number(5, 1200, 5);
     readonly Label secondsHint = Hint("");
-    readonly ComboBox captureMode = Dropdown(380);
-    readonly ListBox games = new() { Width = 300, Height = 88, IntegralHeight = false };
+    readonly ComboBox captureMode = Dropdown(FieldWidth);
+    readonly ListBox games = new() { Width = FieldWidth, DrawMode = DrawMode.OwnerDrawFixed, IntegralHeight = false, BorderStyle = BorderStyle.FixedSingle };
     readonly Button addGame = new() { Text = T("Agregar…", "Add…"), AutoSize = true };
     readonly Button renameGame = new() { Text = T("Renombrar…", "Rename…"), AutoSize = true };
     readonly Button removeGame = new() { Text = T("Quitar", "Remove"), AutoSize = true };
-    readonly ComboBox monitor = Dropdown(380);
+    readonly ComboBox monitor = Dropdown(FieldWidth);
     readonly ComboBox fps = Dropdown(90);
-    readonly CheckBox systemAudio = Check(T("Sistema:", "System:"));
-    readonly ComboBox audioSource = Dropdown(220);
+    readonly CheckBox systemAudio = Check(T("Sonido de la PC:", "PC sound:"));
+    readonly ComboBox audioSource = Dropdown(FieldWidth);
     readonly CheckBox mic = Check(T("Micrófono:", "Microphone:"));
-    readonly ComboBox micDevice = Dropdown(300);
-    readonly TextBox hotkeyBox = new() { ReadOnly = true, Width = 160, BackColor = SystemColors.Window };
-    readonly ComboBox feedback = Dropdown(220);
-    readonly TextBox folder = new() { Width = 340 };
+    readonly ComboBox micDevice = Dropdown(FieldWidth);
+    readonly TextBox hotkeyBox = new() { ReadOnly = true, Width = 160, BackColor = SystemColors.Window, BorderStyle = BorderStyle.FixedSingle };
+    readonly ComboBox feedback = Dropdown(FieldWidth);
+    readonly TextBox folder = new() { Width = FieldWidth - 40, BorderStyle = BorderStyle.FixedSingle };
     readonly CheckBox folderPerGame = Check(T("Guardar cada juego en su carpeta", "Save each game in its own folder"));
     readonly CheckBox limitStorage = Check(T("Mandar a la papelera los clips más viejos al pasar de", "Send the oldest clips to the Recycle Bin above"));
     readonly NumericUpDown maxStorage = Number(1, 10000, 5);
     readonly Label storageHint = Hint("");
 
-    readonly ComboBox encoder = Dropdown(380);
-    readonly ComboBox codec = Dropdown(380);
+    readonly ComboBox encoder = Dropdown(FieldWidth);
+    readonly ComboBox codec = Dropdown(FieldWidth);
     readonly Label detected = Hint("");
-    readonly ComboBox quality = Dropdown(220);
+    readonly ComboBox quality = Dropdown(FieldWidth);
     readonly NumericUpDown bitrate = Number(2, 150, 1);
     readonly Label bitrateHint = Hint("");
     int customBitrate;
@@ -68,7 +73,8 @@ sealed class SettingsForm : Form
 
     readonly CheckBox startWithWindows = Check(T("Iniciar con Windows", "Start with Windows"));
     readonly CheckBox startOnLaunch = Check(T("Empezar a grabar al abrir Cliperino", "Start recording when Cliperino opens"));
-    readonly ComboBox language = Dropdown(200);
+    readonly ComboBox language = Dropdown(FieldWidth);
+    readonly ComboBox theme = Dropdown(FieldWidth);
     readonly CheckBox checkUpdates = Check(T("Avisarme cuando haya una versión nueva", "Let me know when there's a new version"));
 
     public AppSettings Result => s;
@@ -99,10 +105,21 @@ sealed class SettingsForm : Form
         language.Items.Add(new Item("Español", Language.Spanish));
         language.Items.Add(new Item("English", Language.English));
         language.SelectedItem = language.Items.Cast<Item>().First(i => Equals(i.Value, s.Language));
+        theme.Items.Add(new Item(T("Automático (el de Windows)", "Automatic (same as Windows)"), ColorTheme.Auto));
+        theme.Items.Add(new Item(T("Claro", "Light"), ColorTheme.Light));
+        theme.Items.Add(new Item(T("Oscuro", "Dark"), ColorTheme.Dark));
+        theme.SelectedItem = theme.Items.Cast<Item>().First(i => Equals(i.Value, s.Theme));
 
-        var pages = new[] { CaptureTab(), AdvancedTab(), ExtrasTab() };
-        tabs.TabPages.AddRange(pages);
-        tabs.SelectedIndexChanged += (_, _) => UpdatePreview();
+        AddPage(T("Captura", "Capture"), CapturePage());
+        AddPage("Audio", AudioPage());
+        AddPage("Clips", ClipsPage());
+        AddPage(T("Avanzado", "Advanced"), AdvancedPage());
+        AddPage("Extras", ExtrasPage());
+        tabs.SelectedIndexChanged += (_, _) =>
+        {
+            for (int i = 0; i < pages.Count; i++) pages[i].Visible = i == tabs.SelectedIndex;
+            UpdatePreview();
+        };
         captureMode.SelectedIndexChanged += (_, _) => UpdatePreview();
         monitor.SelectedIndexChanged += (_, _) => UpdatePreview();
 
@@ -121,7 +138,7 @@ sealed class SettingsForm : Form
         var footer = new TableLayoutPanel
         {
             ColumnCount = 2, RowCount = 1, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
-            Dock = DockStyle.Fill, Margin = Padding.Empty,
+            Dock = DockStyle.Fill, Margin = new Padding(0, 16, 0, 0),
         };
         footer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         footer.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
@@ -130,12 +147,19 @@ sealed class SettingsForm : Form
 
         var root = new TableLayoutPanel { ColumnCount = 1, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Dock = DockStyle.Fill };
         root.Controls.Add(tabs);
+        root.Controls.Add(content);
         root.Controls.Add(footer);
         Controls.Add(root);
         AcceptButton = save;
         CancelButton = cancel;
 
-        Load += (_, _) => FitTabs(pages);
+        Load += (_, _) =>
+        {
+            games.ItemHeight = games.Font.Height + LogicalToDeviceUnits(10);
+            games.Height = games.ItemHeight * VisibleGames + LogicalToDeviceUnits(4);
+            AlignLabels();
+            FitPages();
+        };
         Shown += (_, _) =>
         {
             Activate();
@@ -161,6 +185,7 @@ sealed class SettingsForm : Form
         captureMode.SelectedItem = captureMode.Items.Cast<Item>().First(i => Equals(i.Value, s.CaptureMode));
 
         games.Items.AddRange(s.GameExecutables.Select(g => (object)new GameEntry(g, s.AliasOf(g))).ToArray());
+        games.DrawItem += DrawGame;
         addGame.Click += (_, _) => ShowOpenWindows(addGame);
         renameGame.Click += (_, _) => RenameSelectedGame();
         removeGame.Click += (_, _) =>
@@ -177,7 +202,7 @@ sealed class SettingsForm : Form
         fps.SelectedItem = s.Fps;
 
         systemAudio.Checked = s.CaptureSystemAudio;
-        audioSource.Items.Add(new Item(T("Todo lo que suena en la PC", "Everything playing on the PC"), AudioSource.Desktop));
+        audioSource.Items.Add(new Item(T("Todo lo que suena", "Everything that plays"), AudioSource.Desktop));
         audioSource.Items.Add(new Item(T("Solo el juego (Windows 11)", "Just the game (Windows 11)"), AudioSource.Game));
         audioSource.SelectedItem = audioSource.Items.Cast<Item>().First(i => Equals(i.Value, s.AudioSource));
 
@@ -251,7 +276,40 @@ sealed class SettingsForm : Form
         offset.Value = s.AudioOffsetMs;
     }
 
-    TabPage CaptureTab()
+    Control CapturePage()
+    {
+        var grid = Grid();
+        Row(grid, T("Guardar los últimos (seg):", "Save the last (sec):"), seconds, secondsHint);
+        Row(grid, T("Captura:", "Capture:"), captureMode);
+        TopRow(grid, T("Juegos:", "Games:"), games);
+        Row(grid, "", Flow([addGame, renameGame, removeGame]));
+        HintRow(grid, T("Abrí el juego y elegilo con Agregar…; con Renombrar elegís cómo se muestra.", "Open the game and pick it with Add…; Rename changes how it's shown."));
+        Row(grid, "Monitor:", monitor);
+        Row(grid, "FPS:", fps);
+        HintRow(grid, T("120 solo si tu monitor llega a 120 Hz.", "120 only if your monitor reaches 120 Hz."));
+
+        preview.Paint += DrawPreviewPlaceholder;
+        var title = new Label { Text = T("Vista previa en vivo", "Live preview"), AutoSize = true, Margin = new Padding(0, 0, 0, 6) };
+        var previewPanel = Stack(title, preview, previewCaption);
+        previewPanel.Margin = new Padding(24, 0, 0, 0);
+        var layout = new TableLayoutPanel { ColumnCount = 2, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Margin = Padding.Empty };
+        layout.Controls.Add(grid);
+        layout.Controls.Add(previewPanel);
+        return layout;
+    }
+
+    Control AudioPage()
+    {
+        var grid = Grid();
+        CheckRow(grid, systemAudio, audioSource);
+        CheckRow(grid, mic, micDevice);
+        HintRow(grid, T("Tu voz también queda en una pista aparte, para editarla o sacarla después.", "Your voice also goes on its own track, so you can edit or remove it later."));
+        Row(grid, T("Desfase de audio (ms):", "Audio offset (ms):"), offset);
+        HintRow(grid, T("Subilo si el sonido llega antes que la imagen.", "Raise it if the sound comes before the picture."));
+        return grid;
+    }
+
+    Control ClipsPage()
     {
         var browse = new Button { Text = "…", Width = 32 };
         browse.Click += (_, _) =>
@@ -266,30 +324,18 @@ sealed class SettingsForm : Form
         };
 
         var grid = Grid();
-        Row(grid, T("Guardar los últimos (seg):", "Save the last (sec):"), seconds, secondsHint);
-        Row(grid, T("Captura:", "Capture:"), captureMode);
-        Row(grid, T("Juegos:", "Games:"), games, Stack(addGame, renameGame, removeGame));
-        Row(grid, "", Hint(T("Abrí el juego y elegilo con Agregar…; con Renombrar elegís cómo se muestra", "Open the game and pick it with Add…; Rename changes how it's shown")));
-        Row(grid, "Monitor:", monitor);
-        Row(grid, "FPS:", fps, Hint(T("120 solo si tu monitor llega a 120 Hz", "120 only if your monitor reaches 120 Hz")));
-        Row(grid, "Audio:", systemAudio, audioSource);
-        Row(grid, "", mic, micDevice);
-        Row(grid, T("Atajo para guardar:", "Save shortcut:"), hotkeyBox, Hint(T("Hacé clic acá y apretá las teclas", "Click here and press the keys")));
-        Row(grid, T("Aviso:", "Notice:"), feedback, Hint(T("Al activar, desactivar y guardar un clip", "When turning on, off and saving a clip")));
-        Row(grid, T("Carpeta de clips:", "Clips folder:"), folder, browse);
+        Row(grid, T("Atajo para guardar:", "Save shortcut:"), hotkeyBox);
+        HintRow(grid, T("Hacé clic acá y apretá las teclas.", "Click here and press the keys."));
+        Row(grid, T("Aviso:", "Notice:"), feedback);
+        HintRow(grid, T("Al activar, desactivar y guardar un clip.", "When turning on, off and saving a clip."));
+        Row(grid, T("Carpeta:", "Folder:"), Flow([folder, browse]));
         Row(grid, "", folderPerGame);
-        Row(grid, "", limitStorage, maxStorage, new Label { Text = "GB", AutoSize = true, Anchor = AnchorStyles.Left });
-        Row(grid, "", storageHint);
-
-        var previewPanel = Stack(new Label { Text = T("Vista previa en vivo", "Live preview"), AutoSize = true }, preview, previewCaption);
-        previewPanel.Margin = new Padding(16, 0, 0, 0);
-        var layout = new TableLayoutPanel { ColumnCount = 2, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
-        layout.Controls.Add(grid);
-        layout.Controls.Add(previewPanel);
-        return Page(T("Captura", "Capture"), layout);
+        Row(grid, "", Flow([limitStorage, maxStorage, new Label { Text = "GB", AutoSize = true, Anchor = AnchorStyles.Left }]));
+        HintRow(grid, storageHint);
+        return grid;
     }
 
-    TabPage AdvancedTab()
+    Control AdvancedPage()
     {
         var redetect = new Button { Text = T("Volver a detectar", "Detect again"), AutoSize = true };
         redetect.Click += (_, _) =>
@@ -300,27 +346,90 @@ sealed class SettingsForm : Form
 
         var grid = Grid();
         Row(grid, T("Codificador:", "Encoder:"), encoder);
+        Row(grid, T("En uso:", "In use:"), Flow([detected, redetect]));
         Row(grid, T("Formato:", "Format:"), codec);
-        Row(grid, "", Hint(T("HEVC ocupa menos, pero algunas apps no lo reproducen", "HEVC takes less space, but some apps can't play it")));
-        Row(grid, T("En uso:", "In use:"), detected, redetect);
+        HintRow(grid, T("HEVC ocupa menos, pero algunas apps no lo reproducen.", "HEVC takes less space, but some apps can't play it."));
         Row(grid, T("Calidad:", "Quality:"), quality);
-        Row(grid, "Bitrate (Mbps):", bitrate, bitrateHint);
-        Row(grid, T("Desfase de audio (ms):", "Audio offset (ms):"), offset, Hint(T("Subilo si el sonido llega antes que la imagen", "Raise it if the sound comes before the picture")));
-        return Page(T("Avanzado", "Advanced"), grid);
+        Row(grid, "Bitrate (Mbps):", bitrate);
+        HintRow(grid, bitrateHint);
+        return grid;
     }
 
-    TabPage ExtrasTab()
+    Control ExtrasPage()
     {
         var grid = Grid();
         Row(grid, T("Inicio:", "Startup:"), startWithWindows);
         Row(grid, "", startOnLaunch);
         if (!Channel.IsStore) Row(grid, T("Actualizaciones:", "Updates:"), checkUpdates);
-        Row(grid, T("Idioma:", "Language:"), language, Hint(T("Se aplica al reiniciar Cliperino", "Applies after restarting Cliperino")));
+        Row(grid, T("Idioma:", "Language:"), language);
+        HintRow(grid, T("Se aplica al reiniciar Cliperino.", "Applies after restarting Cliperino."));
+        Row(grid, T("Tema:", "Theme:"), theme);
         Row(grid, T("Versión:", "Version:"), new Label { Text = Updater.CurrentVersion.ToString(3), AutoSize = true, Anchor = AnchorStyles.Left });
         Row(grid, T("Proyecto:", "Project:"), Link(T("Mirá el proyecto en GitHub", "Check out the project on GitHub"), T("Abrir GitHub", "Open GitHub"), RepoUrl));
         Row(grid, "", Link(T("¿Encontraste un bug o tenés una idea?", "Found a bug or have an idea?"), T("Contarlo", "Tell me"), RepoUrl + "/issues"));
         Row(grid, "", Link(T("Seguime en Twitter", "Follow me on Twitter"), "@nosoylostdou", TwitterUrl));
-        return Page("Extras", grid);
+        return grid;
+    }
+
+    void AddPage(string title, Control page)
+    {
+        tabs.Add(title);
+        page.Location = Point.Empty;
+        page.Visible = pages.Count == 0;
+        pages.Add(page);
+        content.Controls.Add(page);
+    }
+
+    void AlignLabels()
+    {
+        int width = grids.SelectMany(g => g.Controls.Cast<Control>().Where(c => g.GetPositionFromControl(c).Column == 0))
+            .Max(c => c.PreferredSize.Width + c.Margin.Horizontal);
+        foreach (var grid in grids)
+        {
+            grid.ColumnStyles.Clear();
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, width));
+            grid.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        }
+    }
+
+    void FitPages() => content.Size = new Size(pages.Max(p => p.PreferredSize.Width), pages.Max(p => p.PreferredSize.Height));
+
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if (keyData is (Keys.Control | Keys.Tab) or (Keys.Control | Keys.Shift | Keys.Tab))
+        {
+            int step = keyData.HasFlag(Keys.Shift) ? tabs.Count - 1 : 1;
+            tabs.SelectedIndex = (tabs.SelectedIndex + step) % tabs.Count;
+            return true;
+        }
+        return base.ProcessCmdKey(ref msg, keyData);
+    }
+
+    void DrawGame(object? sender, DrawItemEventArgs e)
+    {
+        e.DrawBackground();
+        if (e.Index < 0 || e.Index >= games.Items.Count || games.Items[e.Index] is not GameEntry entry) return;
+        bool selected = (e.State & DrawItemState.Selected) != 0;
+        var main = !games.Enabled ? SystemColors.GrayText : selected ? SystemColors.HighlightText : games.ForeColor;
+        var secondary = selected && games.Enabled ? SystemColors.HighlightText : SystemColors.GrayText;
+        const TextFormatFlags flags = TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding;
+        var area = Rectangle.Inflate(e.Bounds, -LogicalToDeviceUnits(8), 0);
+        var name = entry.Alias ?? entry.Executable;
+        TextRenderer.DrawText(e.Graphics, name, e.Font, area, main, flags);
+        if (entry.Alias != null)
+        {
+            int used = TextRenderer.MeasureText(e.Graphics, name, e.Font, area.Size, flags).Width + LogicalToDeviceUnits(10);
+            var rest = new Rectangle(area.X + used, area.Y, area.Width - used, area.Height);
+            if (rest.Width > LogicalToDeviceUnits(40)) TextRenderer.DrawText(e.Graphics, entry.Executable, e.Font, rest, secondary, flags);
+        }
+        e.DrawFocusRectangle();
+    }
+
+    void DrawPreviewPlaceholder(object? sender, PaintEventArgs e)
+    {
+        if (preview.Image != null) return;
+        TextRenderer.DrawText(e.Graphics, T("Sin imagen por ahora", "No picture yet"), Font, preview.ClientRectangle,
+            Color.FromArgb(150, 150, 150), TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak);
     }
 
     static Control Link(string text, string button, string url)
@@ -341,17 +450,8 @@ sealed class SettingsForm : Form
         bitrate.Enabled = preset == QualityPreset.Custom;
         bitrate.Value = AppSettings.BitrateFor(preset, customBitrate, resolution, (int)fps.SelectedItem!, selectedCodec);
         bitrateHint.Text = preset == QualityPreset.Custom
-            ? ""
-            : T("según el monitor, los FPS y el formato", "based on the monitor, FPS and format");
-    }
-
-    void FitTabs(TabPage[] pages)
-    {
-        var content = new Size(
-            pages.Max(p => p.Controls[0].PreferredSize.Width),
-            pages.Max(p => p.Controls[0].PreferredSize.Height));
-        var chrome = tabs.Size - tabs.DisplayRectangle.Size;
-        tabs.Size = content + chrome + pages[0].Padding.Size;
+            ? T("Más alto: mejor imagen y clips más pesados.", "Higher: sharper picture and bigger clips.")
+            : T("Se calcula según el monitor, los FPS y el formato.", "Worked out from the monitor, FPS and format.");
     }
 
     void UpdatePreview()
@@ -537,6 +637,7 @@ sealed class SettingsForm : Form
         s.StartReplayOnLaunch = startOnLaunch.Checked;
         s.CheckForUpdates = checkUpdates.Checked;
         s.Language = (Language)((Item)language.SelectedItem!).Value!;
+        s.Theme = (ColorTheme)((Item)theme.SelectedItem!).Value!;
         DialogResult = DialogResult.OK;
     }
 
@@ -551,20 +652,52 @@ sealed class SettingsForm : Form
         base.Dispose(disposing);
     }
 
-    static TabPage Page(string title, Control content)
+    TableLayoutPanel Grid()
     {
-        var page = new TabPage(title) { Padding = new Padding(12), UseVisualStyleBackColor = true };
-        page.Controls.Add(content);
-        return page;
+        var grid = new TableLayoutPanel { ColumnCount = 2, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Margin = Padding.Empty };
+        grids.Add(grid);
+        return grid;
     }
 
-    static TableLayoutPanel Grid() =>
-        new() { ColumnCount = 2, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Location = new Point(12, 12) };
+    static Label RowLabel(string text, AnchorStyles anchor) =>
+        new() { Text = text, AutoSize = true, Anchor = anchor, Margin = new Padding(0, 6, 16, 6) };
 
     static void Row(TableLayoutPanel grid, string label, params Control[] controls)
     {
-        grid.Controls.Add(new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left });
-        grid.Controls.Add(controls.Length == 1 ? controls[0] : Flow(controls));
+        grid.Controls.Add(RowLabel(label, AnchorStyles.Left));
+        grid.Controls.Add(Spaced(controls.Length == 1 ? controls[0] : Flow(controls)));
+    }
+
+    static void TopRow(TableLayoutPanel grid, string label, Control control)
+    {
+        var title = RowLabel(label, AnchorStyles.Left | AnchorStyles.Top);
+        title.Margin = title.Margin with { Top = 9 };
+        grid.Controls.Add(title);
+        grid.Controls.Add(Spaced(control));
+    }
+
+    static void CheckRow(TableLayoutPanel grid, CheckBox check, Control control)
+    {
+        check.Anchor = AnchorStyles.Left;
+        check.Margin = new Padding(0, 6, 16, 6);
+        grid.Controls.Add(check);
+        grid.Controls.Add(Spaced(control));
+    }
+
+    static void HintRow(TableLayoutPanel grid, string text) => HintRow(grid, Hint(text));
+
+    static void HintRow(TableLayoutPanel grid, Label hint)
+    {
+        hint.MaximumSize = new Size(FieldWidth, 0);
+        hint.Margin = new Padding(3, 0, 0, 8);
+        grid.Controls.Add(new Label { AutoSize = true, Margin = Padding.Empty });
+        grid.Controls.Add(hint);
+    }
+
+    static Control Spaced(Control control)
+    {
+        control.Margin = new Padding(3, 4, 3, 4);
+        return control;
     }
 
     static Image? IconOf(string? path)

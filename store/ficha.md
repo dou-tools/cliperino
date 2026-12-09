@@ -32,7 +32,7 @@ Cuestionario de IARC. Tipo de app: utilidad o productividad (no es un juego). Re
 Debería quedar para todas las edades.
 
 ## Paquetes
-Subir `publish\store\Cliperino-0.6.0.msix`. Familia de dispositivos: Windows 10/11 Desktop.
+Subir `publish\store\Cliperino-1.0.0.msix` (si quedó la 0.6.0 en el envío, sacala). Familia de dispositivos: Windows 10/11 Desktop.
 
 ## Opciones de envío
 
@@ -74,7 +74,7 @@ EDITÁ Y COMPARTÍ
 Hacé clic en el aviso de "Clip guardado" y se abre el editor: recortá el clip, sacá tu voz o todo el audio, cortá en el cuadro exacto y comprimilo para que entre en 10 MB o 50 MB y mandarlo por Discord.
 
 ORDENADO
-Una carpeta por juego, con el nombre que elijas, y un límite de espacio opcional que manda los clips más viejos a la papelera.
+Una carpeta por juego, con el nombre que elijas, y un límite de espacio opcional que manda los clips más viejos a la papelera. Y en modo claro u oscuro, como prefieras.
 
 PRIVADO DE VERDAD
 Esta versión no se conecta a internet por su cuenta: ffmpeg ya viene incluido y las actualizaciones llegan por la Microsoft Store. Lo que grabás no sale de tu PC.
@@ -84,7 +84,13 @@ Cliperino es gratis y su código está publicado en GitHub con licencia MIT.
 ```
 
 ### Novedades de esta versión
-Dejar vacío en el primer envío.
+Si la 0.6.0 todavía no se publicó, dejalo vacío. Si ya está publicada:
+```text
+• Ajustes renovados: cinco pestañas más claras (Captura, Audio, Clips, Avanzado y Extras) y una lista de juegos más fácil de leer.
+• Modo claro y oscuro: Cliperino sigue el tema de Windows, o lo elegís en Ajustes → Extras.
+• El editor también viene en claro y oscuro.
+• Con sonido envolvente (5.1 o 7.1), el audio ocupa hasta 4 veces menos memoria mientras graba.
+```
 
 ### Características del producto
 ```text
@@ -115,6 +121,9 @@ Una carpeta por juego y límite de espacio opcional
 Sin cuenta, sin publicidad y sin nube
 ```
 ```text
+Modo claro y oscuro
+```
+```text
 Gratis y de código abierto
 ```
 
@@ -133,7 +142,11 @@ Gratis y de código abierto
    ```
 4. `es\4-settings.png`
    ```text
-   Elegí qué grabar: la ventana del juego o la pantalla, con o sin micrófono.
+   Elegí qué grabar: solo el juego o la pantalla entera, con vista previa en vivo.
+   ```
+5. `es\5-light.png`
+   ```text
+   En modo claro u oscuro: sigue a tu Windows o elegís vos.
    ```
 
 ### Logos de la Store
@@ -225,7 +238,7 @@ EDIT AND SHARE
 Click the "Clip saved" notice to open the editor: trim the clip, remove your voice or all the audio, cut on the exact frame and compress it to fit in 10 MB or 50 MB to send it on Discord.
 
 TIDY
-One folder per game, named the way you want, and an optional space limit that sends the oldest clips to the Recycle Bin.
+One folder per game, named the way you want, and an optional space limit that sends the oldest clips to the Recycle Bin. And in light or dark mode, whichever you like.
 
 TRULY PRIVATE
 This version doesn't go online on its own: ffmpeg comes included and updates arrive through the Microsoft Store. What you record never leaves your PC.
@@ -235,7 +248,13 @@ Cliperino is free and its source code is published on GitHub under the MIT licen
 ```
 
 ### What's new in this version
-Leave empty on the first submission.
+If 0.6.0 hasn't been published yet, leave it empty. If it's already out:
+```text
+• Redesigned settings: five clearer tabs (Capture, Audio, Clips, Advanced and Extras) and an easier-to-read game list.
+• Light and dark mode: Cliperino follows the Windows theme, or you pick one in Settings → Extras.
+• The editor comes in light and dark too.
+• With surround sound (5.1 or 7.1), audio takes up to 4 times less memory while recording.
+```
 
 ### Product features
 ```text
@@ -266,6 +285,9 @@ One folder per game and an optional space limit
 No account, no ads, no cloud
 ```
 ```text
+Light and dark mode
+```
+```text
 Free and open source
 ```
 
@@ -284,7 +306,11 @@ Free and open source
    ```
 4. `en\4-settings.png`
    ```text
-   Choose what to record: the game window or the screen, with or without your mic.
+   Choose what to record: just the game or the whole screen, with a live preview.
+   ```
+5. `en\5-light.png`
+   ```text
+   Light or dark mode: it follows Windows or you pick.
    ```
 
 ### Store logos

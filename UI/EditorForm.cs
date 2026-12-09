@@ -13,7 +13,7 @@ sealed class EditorForm : Form
     const string ClipHost = "clip.cliperino";
     const string PageResource = "Cliperino.editor.html";
     const string WebView2Download = "https://go.microsoft.com/fwlink/p/?LinkId=2124703";
-    static readonly Color Background = Color.FromArgb(20, 20, 20);
+    static Color Background => Theme.IsDark ? Color.FromArgb(20, 20, 20) : Color.FromArgb(243, 243, 243);
     static readonly JsonSerializerOptions Json = new() { PropertyNameCaseInsensitive = true };
 
     sealed record EditorMessage(string Action, double Start, double End, bool RemoveAudio, bool RemoveMicrophone, bool Exact, bool Replace, int? MaxMegabytes);
@@ -63,6 +63,7 @@ sealed class EditorForm : Form
         }
 
         var core = view.CoreWebView2;
+        core.Profile.PreferredColorScheme = Theme.IsDark ? CoreWebView2PreferredColorScheme.Dark : CoreWebView2PreferredColorScheme.Light;
         core.Settings.AreDefaultContextMenusEnabled = false;
         core.Settings.AreDevToolsEnabled = false;
         core.Settings.IsStatusBarEnabled = false;

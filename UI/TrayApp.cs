@@ -354,6 +354,7 @@ sealed class TrayApp : ApplicationContext
             var updated = form.Result;
             bool restart = IsRunning && (form.ForceRedetect || updated.CaptureChanged(settings));
             bool startupChanged = updated.StartWithWindows != settings.StartWithWindows;
+            if (updated.Theme != settings.Theme) Theme.Apply(updated.Theme);
             if (form.ForceRedetect) updated.CachedPipelineId = null;
             failedWindow = IntPtr.Zero;
             warnedNoHevc = false;

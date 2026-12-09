@@ -11,6 +11,8 @@ public enum AudioSource { Desktop, Game }
 
 public enum Language { Auto, Spanish, English }
 
+public enum ColorTheme { Auto, Light, Dark }
+
 public enum FeedbackStyle { Overlay, Sound }
 
 public enum VideoCodec { H264, Hevc }
@@ -40,6 +42,7 @@ public sealed class AppSettings
     public bool StartReplayOnLaunch { get; set; } = true;
     public bool CheckForUpdates { get; set; } = true;
     public Language Language { get; set; } = Language.Auto;
+    public ColorTheme Theme { get; set; } = ColorTheme.Auto;
     public FeedbackStyle Feedback { get; set; } = FeedbackStyle.Overlay;
     public bool FolderPerGame { get; set; } = true;
     public bool LimitStorage { get; set; }

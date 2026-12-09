@@ -3,31 +3,34 @@
 <head>
 <meta charset="utf-8">
 <style>
-  :root { color-scheme: dark; --bg: #141414; --panel: #1f1f1f; --line: #333; --text: #e8e8e8; --muted: #9a9a9a; --accent: #e5484d; --selection: rgba(229, 72, 77, .30); }
+  :root { color-scheme: dark; --bg: #141414; --panel: #1f1f1f; --line: #333; --text: #e8e8e8; --muted: #9a9a9a; --accent: #e5484d; --selection: rgba(229, 72, 77, .30); --track: #2a2a2a; --control: #2c2c2c; --control-hover: #363636; --control-line: #3c3c3c; --playhead: #fff; --error: #ff8a8a; }
+  @media (prefers-color-scheme: light) {
+    :root { color-scheme: light; --bg: #f3f3f3; --panel: #fbfbfb; --line: #e1e1e1; --text: #1c1c1c; --muted: #6b6b6b; --selection: rgba(229, 72, 77, .22); --track: #e4e4e4; --control: #fff; --control-hover: #f0f0f0; --control-line: #d1d1d1; --playhead: #1c1c1c; --error: #c42b1c; }
+  }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html, body { height: 100%; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 14px "Segoe UI", system-ui, sans-serif; display: flex; flex-direction: column; }
   video { flex: 1; min-height: 0; width: 100%; background: #000; outline: none; }
   .panel { padding: 12px 16px 14px; background: var(--panel); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
-  .timeline { position: relative; height: 34px; background: #2a2a2a; border-radius: 6px; cursor: pointer; user-select: none; touch-action: none; }
+  .timeline { position: relative; height: 34px; background: var(--track); border-radius: 6px; cursor: pointer; user-select: none; touch-action: none; }
   .range { position: absolute; top: 0; bottom: 0; background: var(--selection); border-left: 3px solid var(--accent); border-right: 3px solid var(--accent); pointer-events: none; }
   .handle { position: absolute; top: -5px; bottom: -5px; width: 16px; margin-left: -8px; cursor: ew-resize; }
   .handle::after { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 6px; border-radius: 3px; background: var(--accent); }
-  .playhead { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+  .playhead { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--playhead); pointer-events: none; }
   .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .spacer { flex: 1; }
-  button { background: #2c2c2c; color: var(--text); border: 1px solid #3c3c3c; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
-  button:hover:not(:disabled) { background: #363636; }
+  button { background: var(--control); color: var(--text); border: 1px solid var(--control-line); border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  button:hover:not(:disabled) { background: var(--control-hover); }
   button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  select { background: #2c2c2c; color: var(--text); border: 1px solid #3c3c3c; border-radius: 6px; padding: 5px 8px; font: inherit; cursor: pointer; }
+  select { background: var(--control); color: var(--text); border: 1px solid var(--control-line); border-radius: 6px; padding: 5px 8px; font: inherit; cursor: pointer; }
   button:disabled { opacity: .5; cursor: default; }
   label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
   label.disabled { color: var(--muted); cursor: default; }
   .times { color: var(--muted); font-variant-numeric: tabular-nums; }
   .hint { color: var(--muted); font-size: 12px; }
   #status { min-height: 1.3em; }
-  #status.error { color: #ff8a8a; }
+  #status.error { color: var(--error); }
 </style>
 </head>
 <body>
