@@ -45,7 +45,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "downloadUrl": "https://github.com/dou-tools/cliperino/releases/latest/download/Cliperino-Setup.exe",
+      "downloadUrl": "https://apps.microsoft.com/detail/9nvjqgs55ljl",
       "image": "https://cliperino.lostdou.dev/img/social.jpg",
       "screenshot": [
         "https://cliperino.lostdou.dev/img/editor.webp",
@@ -99,7 +99,7 @@
           "name": "Windows dice que \"protegió el equipo\". ¿Es seguro?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Aparece porque Cliperino es un proyecto chico y no está firmado digitalmente. Tocá \"Más información\" y después \"Ejecutar de todas formas\". El código está completo en GitHub para quien quiera revisarlo."
+            "text": "Aparece con el instalador de GitHub, porque Cliperino es un proyecto chico y ese instalador no está firmado digitalmente. Si lo instalás desde la Microsoft Store no aparece, porque Microsoft revisa la app antes de publicarla. Con el de GitHub, tocá \"Más información\" y después \"Ejecutar de todas formas\". El código está completo en GitHub para quien quiera revisarlo."
           }
         },
         {
@@ -136,10 +136,10 @@
         },
         {
           "@type": "Question",
-          "name": "¿Cuál descargo, el instalador o la portable?",
+          "name": "¿Cuál descargo: la de la Microsoft Store, el instalador o la portable?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "El instalador, si no sabés cuál elegir: lo deja en su lugar, crea el acceso en el menú Inicio y se desinstala desde la configuración de Windows. La portable es un solo .exe que podés llevar donde quieras."
+            "text": "La de la Microsoft Store, si no sabés cuál elegir: se instala sin avisos de Windows, ya trae ffmpeg y se actualiza sola. El instalador de GitHub deja Cliperino en su lugar y se actualiza desde la app. La portable es un solo .exe que podés llevar donde quieras. Si pasás de la versión de GitHub a la de la Store, tus ajustes se copian solos."
           }
         },
         {
@@ -179,9 +179,11 @@
 <header class="hero">
   <h1 class="logo"><img class="mark" src="icon.svg" alt="" width="40" height="40">Cliperino</h1>
   <p class="tagline" data-en="It records in the background and, when something good happens, you press a key and it saves the last few seconds.">Graba en segundo plano y, cuando pasa algo bueno, apretás una tecla y te guarda los últimos segundos.</p>
-  <a class="download" href="https://github.com/dou-tools/cliperino/releases/latest/download/Cliperino-Setup.exe" data-en="Download for Windows">Descargar para Windows</a>
+  <a class="store" href="https://apps.microsoft.com/detail/9nvjqgs55ljl?mode=direct"><img src="img/store-badge-es.svg" alt="Descargar desde Microsoft Store" width="220" height="60" data-en-src="img/store-badge-en.svg" data-en-alt="Download from the Microsoft Store"></a>
+  <p class="download-note store-note" data-en="Recommended: it installs without the Windows warning, includes ffmpeg and updates itself.">Recomendada: se instala sin el aviso de Windows, ya trae ffmpeg y se actualiza sola.</p>
   <p class="download-note">
-    <span data-en="For Windows 10 and 11 (64-bit)">Para Windows 10 y 11 (64 bits)</span> ·
+    <span data-en="For Windows 10 and 11 (64-bit). From GitHub:">Para Windows 10 y 11 (64 bits). Desde GitHub:</span>
+    <a href="https://github.com/dou-tools/cliperino/releases/latest/download/Cliperino-Setup.exe" data-en="installer">instalador</a> ·
     <a href="https://github.com/dou-tools/cliperino/releases/latest/download/Cliperino.exe" data-en="portable version">versión portable</a> ·
     <a href="https://github.com/dou-tools/cliperino/releases" data-en="all versions">todas las versiones</a>
   </p>
@@ -384,7 +386,7 @@
   <section>
     <h2 data-en="How to use it">Cómo se usa</h2>
     <ol class="steps">
-      <li data-en="Download and install Cliperino. The first time, it offers to download ffmpeg (about 100 MB), which is what it uses to record.">Descargá e instalá Cliperino. La primera vez te ofrece bajar ffmpeg (unos 100 MB), que es lo que usa para grabar.</li>
+      <li data-en="Install it from the <a href=&quot;https://apps.microsoft.com/detail/9nvjqgs55ljl?mode=direct&quot;>Microsoft Store</a>. If you'd rather use the GitHub installer, the first time it offers to download ffmpeg (about 100 MB), which is what it uses to record.">Instalalo desde la <a href="https://apps.microsoft.com/detail/9nvjqgs55ljl?mode=direct">Microsoft Store</a>. Si preferís el instalador de GitHub, la primera vez te ofrece bajar ffmpeg (unos 100 MB), que es lo que usa para grabar.</li>
       <li data-en="Open your game. Cliperino sits in the system tray, next to the clock, recording.">Abrí tu juego. Cliperino queda en la bandeja del sistema, al lado del reloj, grabando.</li>
       <li data-en="When something worth keeping happens, press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F10</kbd>. The clip is saved to <code>Videos\Cliperino</code>.">Cuando pase algo que valga la pena, apretá <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F10</kbd>. El clip queda en <code>Videos\Cliperino</code>.</li>
       <li data-en="Click the &quot;Clip saved&quot; notification to trim it or get it ready for Discord. The shortcut and the length can be changed in Settings.">Hacé clic en el aviso de "Clip guardado" para recortarlo o dejarlo listo para Discord. El atajo y la duración se cambian desde los Ajustes.</li>
@@ -399,7 +401,7 @@
     </details>
     <details>
       <summary data-en="Windows says it &quot;protected your PC&quot;. Is it safe?">Windows dice que "protegió el equipo". ¿Es seguro?</summary>
-      <p data-en="It shows up because Cliperino is a small project and isn't digitally signed. Click &quot;More info&quot; and then &quot;Run anyway&quot;. The full source code is on GitHub for anyone who wants to check it.">Aparece porque Cliperino es un proyecto chico y no está firmado digitalmente. Tocá "Más información" y después "Ejecutar de todas formas". El código está completo en GitHub para quien quiera revisarlo.</p>
+      <p data-en="It shows up with the GitHub installer, because Cliperino is a small project and that installer isn't digitally signed. If you install it from the <a href=&quot;https://apps.microsoft.com/detail/9nvjqgs55ljl?mode=direct&quot;>Microsoft Store</a> it doesn't show up, because Microsoft reviews the app before publishing it. With the GitHub one, click &quot;More info&quot; and then &quot;Run anyway&quot;. The full source code is on GitHub for anyone who wants to check it.">Aparece con el instalador de GitHub, porque Cliperino es un proyecto chico y ese instalador no está firmado digitalmente. Si lo instalás desde la <a href="https://apps.microsoft.com/detail/9nvjqgs55ljl?mode=direct">Microsoft Store</a> no aparece, porque Microsoft revisa la app antes de publicarla. Con el de GitHub, tocá "Más información" y después "Ejecutar de todas formas". El código está completo en GitHub para quien quiera revisarlo.</p>
     </details>
     <details>
       <summary data-en="Are my clips uploaded anywhere?">¿Mis clips se suben a algún lado?</summary>
@@ -418,8 +420,8 @@
       <p data-en="You choose how much it keeps, from 5 seconds to 20 minutes (1 minute by default). One minute at balanced quality, 1080p and 60 FPS takes about 150 MB. If you want it to take less, lower the quality or set a space limit for the folder.">Elegís cuánto guarda, de 5 segundos a 20 minutos (de fábrica, 1 minuto). Un minuto en calidad equilibrada, a 1080p y 60 FPS, pesa unos 150 MB. Si querés que ocupe menos, bajá la calidad o ponele un límite de espacio a la carpeta.</p>
     </details>
     <details>
-      <summary data-en="Which one should I download, the installer or the portable version?">¿Cuál descargo, el instalador o la portable?</summary>
-      <p data-en="The installer, if you're not sure: it puts Cliperino in its place, adds it to the Start menu and can be uninstalled from Windows settings. The portable version is a single .exe you can keep wherever you want.">El instalador, si no sabés cuál elegir: lo deja en su lugar, crea el acceso en el menú Inicio y se desinstala desde la configuración de Windows. La portable es un solo .exe que podés llevar donde quieras.</p>
+      <summary data-en="Which one should I get: Microsoft Store, the installer or the portable version?">¿Cuál descargo: la de la Microsoft Store, el instalador o la portable?</summary>
+      <p data-en="The Microsoft Store one, if you're not sure: it installs without Windows warnings, already includes ffmpeg and updates itself. The GitHub installer puts Cliperino in its place and updates from the app. The portable version is a single .exe you can keep wherever you want. If you move from the GitHub version to the Store one, your settings are copied over.">La de la Microsoft Store, si no sabés cuál elegir: se instala sin avisos de Windows, ya trae ffmpeg y se actualiza sola. El instalador de GitHub deja Cliperino en su lugar y se actualiza desde la app. La portable es un solo .exe que podés llevar donde quieras. Si pasás de la versión de GitHub a la de la Store, tus ajustes se copian solos.</p>
     </details>
     <details>
       <summary data-en="Does it affect game performance?">¿Afecta el rendimiento del juego?</summary>
@@ -438,7 +440,8 @@
   <section class="cta reveal">
     <h2 class="display" data-en="Your next clip?">¿Tu próximo clip?</h2>
     <p data-en="It's free, with no account and no ads.">Es gratis, sin cuenta y sin publicidad.</p>
-    <a class="download" href="https://github.com/dou-tools/cliperino/releases/latest/download/Cliperino-Setup.exe" data-en="Download for Windows">Descargar para Windows</a>
+    <a class="store" href="https://apps.microsoft.com/detail/9nvjqgs55ljl?mode=direct"><img src="img/store-badge-es.svg" alt="Descargar desde Microsoft Store" width="220" height="60" data-en-src="img/store-badge-en.svg" data-en-alt="Download from the Microsoft Store"></a>
+    <p class="download-note" data-en="Or from GitHub: <a href=&quot;https://github.com/dou-tools/cliperino/releases/latest/download/Cliperino-Setup.exe&quot;>installer</a> · <a href=&quot;https://github.com/dou-tools/cliperino/releases/latest/download/Cliperino.exe&quot;>portable version</a>">O desde GitHub: <a href="https://github.com/dou-tools/cliperino/releases/latest/download/Cliperino-Setup.exe">instalador</a> · <a href="https://github.com/dou-tools/cliperino/releases/latest/download/Cliperino.exe">versión portable</a></p>
   </section>
 </main>
 

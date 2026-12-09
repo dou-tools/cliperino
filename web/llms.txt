@@ -22,6 +22,7 @@ Cliperino es una app gratis de repetición instantánea para Windows 10 y 11 (64
 
 - [Website in English](https://cliperino.lostdou.dev/en/): features, how to use it and FAQ.
 - [Sitio en español](https://cliperino.lostdou.dev/): funciones, cómo se usa y preguntas frecuentes.
+- [Download from the Microsoft Store](https://apps.microsoft.com/detail/9nvjqgs55ljl) (recommended: no Windows warning, ffmpeg included and automatic updates)
 - [Download the installer](https://github.com/dou-tools/cliperino/releases/latest/download/Cliperino-Setup.exe)
 - [Download the portable .exe](https://github.com/dou-tools/cliperino/releases/latest/download/Cliperino.exe)
 - [Source code, releases and issues on GitHub](https://github.com/dou-tools/cliperino)

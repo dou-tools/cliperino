@@ -53,6 +53,10 @@ main, header, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
   border-radius: 8px;
 }
 .download:hover { background: var(--accent-hover); }
+.store { display: inline-block; border-radius: 8px; transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
+.store img { display: block; width: 220px; height: 60px; }
+.store:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0, 0, 0, .45); }
+.store-note { color: var(--text); margin-top: 12px; margin-bottom: 0; }
 .download-note { color: var(--muted); font-size: 14px; margin-top: 14px; }
 .download-note a { color: var(--muted); }
 

@@ -16,7 +16,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/dou-tools/cliperino/releases/latest/download/Cliperino-Setup.exe"><b>Download the installer</b></a> ·
+  <a href="https://apps.microsoft.com/detail/9nvjqgs55ljl?mode=direct"><img src="web/img/store-badge-en.svg" width="200" alt="Download from the Microsoft Store"></a>
+</p>
+
+<p align="center">
+  Or from GitHub:
+  <a href="https://github.com/dou-tools/cliperino/releases/latest/download/Cliperino-Setup.exe">Installer</a> ·
   <a href="https://github.com/dou-tools/cliperino/releases/latest/download/Cliperino.exe">Portable version</a> ·
   <a href="https://cliperino.lostdou.dev/en/">Website</a> ·
   <a href="README.es.md">Español</a>
@@ -37,7 +42,7 @@
 - **Private:** no account, no ads, no cloud. It only goes online to check for updates and to download ffmpeg, and it verifies everything it downloads.
 
 ## How to use it
-1. Download and install Cliperino. The first time, it offers to download ffmpeg (about 100 MB), which is what it uses to record.
+1. Install Cliperino from the [Microsoft Store](https://apps.microsoft.com/detail/9nvjqgs55ljl?mode=direct): it installs without the Windows warning, includes ffmpeg and updates itself. If you'd rather use the GitHub installer, the first time it offers to download ffmpeg (about 100 MB), which is what it uses to record.
 2. Open your game. Cliperino sits in the system tray, next to the clock, recording.
 3. When something good happens, press **Ctrl+Alt+F10**. The clip lands in `Videos\Cliperino`. Click the notice to trim it or get it ready for Discord.
 
