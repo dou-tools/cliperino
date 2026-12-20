@@ -7,16 +7,26 @@ using TextBox = System.Windows.Controls.TextBox;
 
 namespace Cliperino.UI.Shell;
 
-sealed record ShellServices(Func<AppSettings> Settings, Func<string?> Ffmpeg, Action<string> OpenEditor, Action OpenSettings);
+sealed record ShellServices(
+    Func<AppSettings> Settings,
+    Func<string?> Ffmpeg,
+    Action<string> OpenEditor,
+    Func<CaptureChoice, PreviewSource> Preview,
+    Func<string?> Pipeline,
+    Action<AppSettings, bool> Apply,
+    Action<bool> PauseHotkey);
 
 sealed partial class MainWindow : Window
 {
+    readonly ShellServices services;
     readonly LibraryView library;
     readonly PlayerView player;
+    SettingsView? settings;
     readonly DispatcherTimer snackTimer = new() { Interval = TimeSpan.FromSeconds(2.6) };
 
     public MainWindow(ShellServices services)
     {
+        this.services = services;
         InitializeComponent();
         ShellHost.Track(this);
         ClipsNav.Content = Text.Clips;
@@ -32,12 +42,7 @@ sealed partial class MainWindow : Window
             library.Reload();
         };
         ClipsNav.Checked += (_, _) => ShowLibrary();
-        SettingsNav.Click += (_, _) =>
-        {
-            SettingsNav.IsChecked = false;
-            player.Pause();
-            services.OpenSettings();
-        };
+        SettingsNav.Checked += (_, _) => ShowSettings();
         snackTimer.Tick += (_, _) =>
         {
             snackTimer.Stop();
@@ -47,6 +52,7 @@ sealed partial class MainWindow : Window
         Closed += (_, _) =>
         {
             player.Stop();
+            settings?.SetActive(false);
             library.Dispose();
         };
         Page.Content = library;
@@ -58,7 +64,24 @@ sealed partial class MainWindow : Window
         if (clip != null) ShowPlayer(clip);
     }
 
-    public void Refresh() => library.Reload();
+    public void Refresh()
+    {
+        library.Reload();
+        settings?.Reload();
+    }
+
+    public void ShowSettings()
+    {
+        if (SettingsNav.IsChecked != true)
+        {
+            SettingsNav.IsChecked = true;
+            return;
+        }
+        player.Stop();
+        settings ??= new SettingsView(services);
+        Page.Content = settings;
+        settings.SetActive(true);
+    }
 
     public void SetStatus(string text, bool recording)
     {
@@ -76,6 +99,7 @@ sealed partial class MainWindow : Window
 
     void ShowPlayer(ClipItem clip)
     {
+        settings?.SetActive(false);
         ClipsNav.IsChecked = true;
         player.Load(clip);
         Page.Content = player;
@@ -83,6 +107,7 @@ sealed partial class MainWindow : Window
 
     void ShowLibrary()
     {
+        settings?.SetActive(false);
         player.Stop();
         Page.Content = library;
     }

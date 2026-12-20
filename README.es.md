@@ -53,9 +53,9 @@ Más respuestas en las [preguntas frecuentes de la web](https://cliperino.lostdo
 
 - **Ventana de Cliperino:** con doble clic en el ícono de la bandeja (o con **Abrir Cliperino**) ves todos tus clips con miniaturas, agrupados por día y con filtro por juego. Con un clic se abre en el reproductor, y desde ahí lo editás, lo mostrás en su carpeta o lo mandás a la papelera. Con clic derecho también podés copiar el archivo para pegarlo donde quieras.
 - El ícono de la bandeja cambia de color según el estado: 🔴 grabando, ⚪ desactivado, 🟠 detectando o guardando.
-- **Ctrl+Alt+F10** guarda los últimos N segundos en `Videos\Cliperino`, en una subcarpeta por juego (`Videos\Cliperino\VALORANT`, `Videos\Cliperino\cs2`…) si el juego está abierto. Cada juego puede tener un nombre propio (por ejemplo `THE FINALS` en vez de `Discovery.exe`), que se usa en la carpeta, en la bandeja y en el aviso. Al hacer clic en la notificación se abre el editor para recortarlo.
-- Desde el menú de la bandeja se activa o desactiva la repetición, se guarda un clip, se edita un clip, se abre la carpeta y se entra a los **Ajustes**.
-- **Ajustes** tiene cinco pestañas:
+- **Ctrl+Alt+F10** guarda los últimos N segundos en `Videos\Cliperino`, en una subcarpeta por juego (`Videos\Cliperino\VALORANT`, `Videos\Cliperino\cs2`…) si el juego está abierto. Cada juego puede tener un nombre propio (por ejemplo `THE FINALS` en vez de `Discovery.exe`), que se usa en la carpeta, en la bandeja y en el aviso. Al hacer clic en la notificación se abre el clip en la ventana de Cliperino.
+- Desde el menú de la bandeja se abre Cliperino, se activa o desactiva la repetición, se guarda un clip y se buscan actualizaciones.
+- **Ajustes** es una página de la ventana de Cliperino. Cuando cambiás algo, aparece una barra para guardar o descartar los cambios. Tiene cinco pestañas:
   - **Captura:** vista previa en vivo de lo que se graba, duración, modo, juegos (con su nombre), monitor y FPS.
   - **Audio:** el sonido de la PC (todo o solo el del juego), el micrófono y el desfase de audio.
   - **Clips:** atajo, aviso, carpeta, si cada juego va en su carpeta y un límite de espacio opcional: al pasarlo, los clips más viejos van a la papelera. Solo cuenta los archivos que nombró Cliperino (`Cliperino_*.mp4`), así que un clip que renombres nunca se borra.
@@ -70,7 +70,7 @@ Más respuestas en las [preguntas frecuentes de la web](https://cliperino.lostdo
 <details>
 <summary><b>Editor de clips</b></summary>
 
-Se abre haciendo clic en la notificación "Clip guardado" o con **Editar clip…**, en la bandeja o abajo a la izquierda de los Ajustes.
+Se abre con **Editar** en la ventana de Cliperino, desde el reproductor o con clic derecho sobre un clip.
 
 - **Recortar:** con las manijas de la línea de tiempo o con **Inicio aquí / Fin aquí** (teclas **I** / **O**). **P** reproduce solo el tramo elegido y las flechas avanzan cuadro por cuadro (**Shift** + flecha avanza 1 s).
 - **Quitar micrófono:** deja el resto del sonido y saca tu voz. Solo aparece en los clips guardados con el micrófono activado.

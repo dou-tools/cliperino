@@ -19,7 +19,7 @@ sealed class TrayApp : ApplicationContext
     static readonly TimeSpan FirstUpdateCheck = TimeSpan.FromSeconds(30);
     static readonly TimeSpan UpdateCheckInterval = TimeSpan.FromHours(6);
 
-    readonly ToolStripMenuItem statusItem, pipelineItem, toggleItem, saveItem, updateItem;
+    readonly ToolStripMenuItem toggleItem, saveItem, updateItem;
     readonly HotkeyWindow hotkey = new();
     readonly OverlayToast overlay = new();
     readonly Icon idleIcon = MakeIcon(Color.Gray), recordingIcon = MakeIcon(Color.Red), busyIcon = MakeIcon(Color.Orange);
@@ -37,8 +37,8 @@ sealed class TrayApp : ApplicationContext
     UpdateInfo? availableUpdate;
     Version? notifiedVersion;
     bool updating;
-    SettingsForm? settingsForm;
     Shell.MainWindow? mainWindow;
+    string status = T("Iniciando…", "Starting…");
     bool starting, saving, retriedAfterFailure, warnedNoHevc;
     Action? balloonClick;
 
@@ -46,8 +46,6 @@ sealed class TrayApp : ApplicationContext
 
     public TrayApp()
     {
-        statusItem = new ToolStripMenuItem(T("Iniciando…", "Starting…")) { Enabled = false };
-        pipelineItem = new ToolStripMenuItem("") { Enabled = false, Visible = false };
         toggleItem = new ToolStripMenuItem(T("Activar repetición instantánea", "Turn on instant replay"), null, async (_, _) => await ToggleAsync());
         saveItem = new ToolStripMenuItem(T("Guardar clip", "Save clip"), null, async (_, _) => await SaveClipAsync()) { Enabled = false };
         updateItem = new ToolStripMenuItem(T("Buscar actualizaciones", "Check for updates"), null, async (_, _) => await OnUpdateItemAsync()) { Visible = !Channel.IsStore };
@@ -55,12 +53,7 @@ sealed class TrayApp : ApplicationContext
         var openItem = new ToolStripMenuItem(T("Abrir Cliperino", "Open Cliperino"), null, (_, _) => OpenMain()) { Font = new Font(menu.Font, FontStyle.Bold) };
         menu.Items.AddRange(new ToolStripItem[]
         {
-            statusItem, pipelineItem, new ToolStripSeparator(),
-            openItem, toggleItem, saveItem,
-            new ToolStripMenuItem(T("Editar clip…", "Edit clip…"), null, (_, _) => PickClipToEdit()),
-            new ToolStripMenuItem(T("Abrir carpeta de clips", "Open clips folder"), null, (_, _) => OpenClipsFolder()),
-            new ToolStripMenuItem(T("Ajustes…", "Settings…"), null, (_, _) => ShowSettings()),
-            updateItem,
+            openItem, toggleItem, saveItem, updateItem,
             new ToolStripSeparator(),
             new ToolStripMenuItem(T("Salir", "Exit"), null, (_, _) => ExitApp()),
         });
@@ -339,43 +332,31 @@ sealed class TrayApp : ApplicationContext
         }
     }
 
-    void ShowSettings()
+    void ApplySettings(AppSettings updated, bool forceRedetect)
     {
-        if (settingsForm != null)
+        bool restart = IsRunning && (forceRedetect || updated.CaptureChanged(settings));
+        bool startupChanged = updated.StartWithWindows != settings.StartWithWindows;
+        if (updated.Theme != settings.Theme) Theme.Apply(updated.Theme);
+        if (forceRedetect) updated.CachedPipelineId = null;
+        failedWindow = IntPtr.Zero;
+        warnedNoHevc = false;
+        settings = updated;
+        settings.Save();
+        if (startupChanged || !Channel.IsStore) _ = ApplyStartWithWindowsAsync();
+        StartUpdateChecks();
+        if (restart)
         {
-            settingsForm.Activate();
-            return;
+            StopReplay();
+            _ = StartReplayAsync(forceRedetect);
         }
-        hotkey.Unregister(); // si sigue registrado, el formulario no recibe la combinacion
-        try
-        {
-            using var form = new SettingsForm(settings.Clone(), GpuInfo.Enumerate(), pipeline?.Description, AudioRecorder.ListMicrophones(), PreviewFor, PickClipToEdit);
-            settingsForm = form;
-            if (form.ShowDialog() != DialogResult.OK) return;
+        RegisterHotkey();
+        mainWindow?.Refresh();
+    }
 
-            var updated = form.Result;
-            bool restart = IsRunning && (form.ForceRedetect || updated.CaptureChanged(settings));
-            bool startupChanged = updated.StartWithWindows != settings.StartWithWindows;
-            if (updated.Theme != settings.Theme) Theme.Apply(updated.Theme);
-            if (form.ForceRedetect) updated.CachedPipelineId = null;
-            failedWindow = IntPtr.Zero;
-            warnedNoHevc = false;
-            settings = updated;
-            settings.Save();
-            mainWindow?.Refresh();
-            if (startupChanged || !Channel.IsStore) _ = ApplyStartWithWindowsAsync();
-            StartUpdateChecks();
-            if (restart)
-            {
-                StopReplay();
-                _ = StartReplayAsync(form.ForceRedetect);
-            }
-        }
-        finally
-        {
-            settingsForm = null;
-            RegisterHotkey();
-        }
+    void PauseHotkey(bool paused)
+    {
+        if (paused) hotkey.Unregister();
+        else RegisterHotkey();
     }
 
     async Task ApplyStartWithWindowsAsync()
@@ -478,18 +459,6 @@ sealed class TrayApp : ApplicationContext
         }
     }
 
-    void PickClipToEdit(IWin32Window? owner = null)
-    {
-        Directory.CreateDirectory(settings.OutputFolder);
-        using var dialog = new OpenFileDialog
-        {
-            InitialDirectory = settings.OutputFolder,
-            Filter = "Clips (*.mp4)|*.mp4",
-            Title = T("Elegí el clip a editar", "Choose the clip to edit"),
-        };
-        if (dialog.ShowDialog(owner) == DialogResult.OK) OpenEditor(dialog.FileName);
-    }
-
     void OpenEditor(string clip)
     {
         if (ffmpeg == null || !File.Exists(clip)) return;
@@ -528,19 +497,14 @@ sealed class TrayApp : ApplicationContext
         saveItem.Text = T($"Guardar clip ({settings.Hotkey})", $"Save clip ({settings.Hotkey})");
     }
 
-    void OpenClipsFolder()
-    {
-        Directory.CreateDirectory(settings.OutputFolder);
-        Process.Start("explorer.exe", $"\"{settings.OutputFolder}\"");
-    }
-
     void OpenMain(string? clip = null)
     {
         if (mainWindow == null)
         {
-            mainWindow = new Shell.MainWindow(new Shell.ShellServices(() => settings, () => ffmpeg, OpenEditor, () => ShowSettings()));
+            mainWindow = new Shell.MainWindow(new Shell.ShellServices(
+                () => settings, () => ffmpeg, OpenEditor, PreviewFor, () => pipeline?.Description, ApplySettings, PauseHotkey));
             mainWindow.Closed += (_, _) => mainWindow = null;
-            mainWindow.SetStatus(statusItem.Text ?? "", tray.Icon == recordingIcon);
+            mainWindow.SetStatus(status, tray.Icon == recordingIcon);
             mainWindow.Show();
         }
         else
@@ -566,9 +530,7 @@ sealed class TrayApp : ApplicationContext
 
     void SetStatus(string text, Icon icon)
     {
-        statusItem.Text = text;
-        pipelineItem.Text = captureWindow != null ? T($"{pipeline?.Description} · ventana de {settings.DisplayNameOf(captureWindow.Executable)}", $"{pipeline?.Description} · {settings.DisplayNameOf(captureWindow.Executable)} window") : pipeline?.Description ?? "";
-        pipelineItem.Visible = pipeline != null;
+        status = text;
         var tip = $"Cliperino - {text}";
         tray.Text = tip.Length > 127 ? tip[..127] : tip;
         tray.Icon = icon;

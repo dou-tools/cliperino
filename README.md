@@ -53,9 +53,9 @@ More answers in the [FAQ on the website](https://cliperino.lostdou.dev/en/#faq).
 
 - **Cliperino window:** double-click the tray icon (or choose **Open Cliperino**) to see all your clips with thumbnails, grouped by day and filterable by game. Click one to watch it in the built-in player, and from there edit it, show it in its folder or send it to the Recycle Bin. Right-clicking a clip also lets you copy the file to paste it anywhere.
 - The tray icon changes color depending on the state: 🔴 recording, ⚪ off, 🟠 detecting or saving.
-- **Ctrl+Alt+F10** saves the last N seconds to `Videos\Cliperino`, in a subfolder per game (`Videos\Cliperino\VALORANT`, `Videos\Cliperino\cs2`…) if the game is open. Each game can have its own name (for example `THE FINALS` instead of `Discovery.exe`), used for the folder, the tray and the notice. Clicking the notification opens the editor so you can trim it.
-- From the tray menu you can turn instant replay on or off, save a clip, edit a clip, open the folder and open **Settings**.
-- **Settings** has five tabs:
+- **Ctrl+Alt+F10** saves the last N seconds to `Videos\Cliperino`, in a subfolder per game (`Videos\Cliperino\VALORANT`, `Videos\Cliperino\cs2`…) if the game is open. Each game can have its own name (for example `THE FINALS` instead of `Discovery.exe`), used for the folder, the tray and the notice. Clicking the notification opens the clip in the Cliperino window.
+- From the tray menu you can open Cliperino, turn instant replay on or off, save a clip and check for updates.
+- **Settings** is a page of the Cliperino window. When you change something, a bar shows up to save or discard the changes. It has five tabs:
   - **Capture:** live preview of what's being recorded, duration, mode, games (with their names), monitor and FPS.
   - **Audio:** the PC sound (everything or just the game), the microphone and the audio offset.
   - **Clips:** shortcut, notice, folder, whether each game gets its own folder and an optional space limit: above it, the oldest clips go to the Recycle Bin. It only counts the files Cliperino named (`Cliperino_*.mp4`), so a clip you rename is never removed.
@@ -70,7 +70,7 @@ More answers in the [FAQ on the website](https://cliperino.lostdou.dev/en/#faq).
 <details>
 <summary><b>Clip editor</b></summary>
 
-Opens by clicking the "Clip saved" notification or with **Edit clip…**, in the tray or at the bottom left of Settings.
+Opens with **Edit** in the Cliperino window, from the player or by right-clicking a clip.
 
 - **Trim:** with the timeline handles or with **Start here / End here** (keys **I** / **O**). **P** plays only the selected range and the arrow keys step frame by frame (**Shift** + arrow jumps 1 s).
 - **Remove microphone:** keeps the rest of the sound and takes your voice out. Only shows up on clips saved with the microphone on.

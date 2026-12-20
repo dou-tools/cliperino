@@ -4,7 +4,6 @@ using System.Windows;
 using Cliperino.Capture;
 using Cliperino.Core;
 using Clipboard = System.Windows.Clipboard;
-using MessageBox = System.Windows.MessageBox;
 
 namespace Cliperino.UI.Shell;
 
@@ -26,10 +25,7 @@ static class ClipActions
 
     public static bool Delete(Window? owner, ClipItem clip)
     {
-        var answer = owner != null
-            ? MessageBox.Show(owner, Text.ConfirmDelete(clip.Name), "Cliperino", MessageBoxButton.YesNo, MessageBoxImage.Question)
-            : MessageBox.Show(Text.ConfirmDelete(clip.Name), "Cliperino", MessageBoxButton.YesNo, MessageBoxImage.Question);
-        if (answer != MessageBoxResult.Yes) return false;
+        if (!ShellDialog.Ask(owner, Text.DeleteTitle, Text.ConfirmDelete(clip.Name), Text.Delete)) return false;
         if (ClipStorage.SendToRecycleBin(clip.Path)) return true;
         Log.Write($"No se pudo mandar a la papelera {clip.Path}.");
         return false;

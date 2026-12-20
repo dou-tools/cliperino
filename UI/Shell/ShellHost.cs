@@ -27,6 +27,7 @@ static class ShellHost
         ["AccentHover"] = ("#EF5D62", "#D63C41"),
         ["AccentSoft"] = ("#33E5484D", "#1FE5484D"),
         ["Placeholder"] = ("#0D0E10", "#E6E6EA"),
+        ["Track"] = ("#3A3D45", "#C9CAD1"),
     };
 
     static readonly List<Window> windows = [];
