@@ -62,7 +62,7 @@ sealed partial class SettingsView : UserControl
         UpdatesRow.Visibility = UpdatesDivider.Visibility = Channel.IsStore ? Visibility.Collapsed : Visibility.Visible;
 
         foreach (var tab in new[] { CaptureTab, AudioTab, ClipsTab, AdvancedTab, ExtrasTab }) tab.Checked += (_, _) => ShowTab();
-        foreach (var combo in new[] { CaptureMode, Monitor, Fps, AudioSource, MicDevice, Feedback, Encoder, Codec, Quality, LanguageBox, ThemeBox })
+        foreach (var combo in new[] { CaptureMode, Monitor, Fps, AudioSource, MicDevice, Feedback, DiscordSize, Encoder, Codec, Quality, LanguageBox, ThemeBox })
             combo.SelectionChanged += (_, _) => Changed();
         foreach (var toggle in new[] { SystemAudio, Mic, FolderPerGame, LimitStorage, StartWithWindows, StartOnLaunch, CheckUpdates })
         {
@@ -158,6 +158,7 @@ sealed partial class SettingsView : UserControl
 
         Hotkey.Text = s.Hotkey;
         Fill(Feedback, [new Item(Text.NoticeScreen, FeedbackStyle.Overlay), new Item(Text.NoticeSound, FeedbackStyle.Sound)], s.Feedback);
+        Fill(DiscordSize, [new Item(Text.DiscordFree, 10), new Item(Text.DiscordBasic, 50), new Item(Text.DiscordNitro, 500)], s.DiscordMegabytes);
         FolderPath.Text = s.OutputFolder;
         FolderPerGame.IsChecked = s.FolderPerGame;
         LimitStorage.IsChecked = s.LimitStorage;
@@ -206,6 +207,7 @@ sealed partial class SettingsView : UserControl
         s.AudioOffsetMs = (int)Offset.Value;
         s.Hotkey = Hotkey.Text;
         s.Feedback = (FeedbackStyle)Value(Feedback)!;
+        s.DiscordMegabytes = (int)Value(DiscordSize)!;
         s.OutputFolder = FolderPath.Text.Trim();
         s.FolderPerGame = FolderPerGame.IsChecked == true;
         s.LimitStorage = LimitStorage.IsChecked == true;

@@ -14,7 +14,8 @@ sealed record ShellServices(
     Func<CaptureChoice, PreviewSource> Preview,
     Func<string?> Pipeline,
     Action<AppSettings, bool> Apply,
-    Action<bool> PauseHotkey);
+    Action<bool> PauseHotkey,
+    DiscordShare Discord);
 
 sealed partial class MainWindow : Window
 {
@@ -49,8 +50,10 @@ sealed partial class MainWindow : Window
             Snack.Visibility = Visibility.Collapsed;
         };
         PreviewKeyDown += OnKey;
+        services.Discord.Changed += player.ShowShare;
         Closed += (_, _) =>
         {
+            services.Discord.Changed -= player.ShowShare;
             player.Stop();
             settings?.SetActive(false);
             library.Dispose();

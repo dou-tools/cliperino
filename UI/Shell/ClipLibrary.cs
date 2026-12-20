@@ -52,7 +52,7 @@ static class Format
 
     public static string Size(long bytes) => bytes >= 1_000_000_000
         ? (bytes / 1e9).ToString("0.0", Culture) + " GB"
-        : (bytes / 1e6).ToString("0", Culture) + " MB";
+        : (bytes / 1e6).ToString(bytes < 100_000_000 ? "0.0" : "0", Culture) + " MB";
 
     public static string Duration(TimeSpan value) =>
         value.TotalHours >= 1 ? $"{(int)value.TotalHours}:{value.Minutes:00}:{value.Seconds:00}" : $"{(int)value.TotalMinutes}:{value.Seconds:00}";

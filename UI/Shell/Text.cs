@@ -25,6 +25,16 @@ static class Text
     public static string CantPlay => T("Este clip no se puede reproducir acá.", "This clip can't be played here.");
     public static string CantPlayHint => T("Probá abrirlo con el editor o con tu reproductor de video.", "Try opening it with the editor or your video player.");
     public static string Copied => T("Copiado: pegalo donde quieras con Ctrl+V.", "Copied: paste it anywhere with Ctrl+V.");
+    public static string ShareDiscord => T("Compartir en Discord", "Share on Discord");
+    public static string Preparing => T("Preparando…", "Preparing…");
+    public static string SharePreparing => T("Preparando el clip para Discord…", "Getting the clip ready for Discord…");
+    public static string ShareReady(string size) => T($"Listo para Discord ({size}). Pegalo en el chat con Ctrl+V.", $"Ready for Discord ({size}). Paste it in the chat with Ctrl+V.");
+    public static string ShareFailed => T("No se pudo preparar el clip", "Couldn't get the clip ready");
+    public static string DiscordSize => T("Tamaño para Discord", "Discord size");
+    public static string DiscordSizeHint => T("Al compartir, el clip se achica hasta este tamaño y queda listo para pegar.", "When sharing, the clip is shrunk to this size and ready to paste.");
+    public static string DiscordFree => T("10 MB (gratis)", "10 MB (free)");
+    public static string DiscordBasic => "50 MB (Nitro Basic)";
+    public static string DiscordNitro => "500 MB (Nitro)";
 
     public static string SettingsHint => T("Todo queda guardado en tu PC.", "Everything stays on your PC.");
     public static string TabCapture => T("Captura", "Capture");

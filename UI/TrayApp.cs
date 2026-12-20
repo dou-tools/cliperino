@@ -38,6 +38,7 @@ sealed class TrayApp : ApplicationContext
     Version? notifiedVersion;
     bool updating;
     Shell.MainWindow? mainWindow;
+    readonly Shell.DiscordShare discord;
     string status = T("Iniciando…", "Starting…");
     bool starting, saving, retriedAfterFailure, warnedNoHevc;
     Action? balloonClick;
@@ -62,6 +63,18 @@ sealed class TrayApp : ApplicationContext
         tray = new NotifyIcon { Icon = idleIcon, Text = "Cliperino", ContextMenuStrip = menu, Visible = true };
         tray.DoubleClick += (_, _) => OpenMain();
         tray.BalloonTipClicked += (_, _) => balloonClick?.Invoke();
+
+        discord = new Shell.DiscordShare(CompressForDiscord);
+        discord.Ready += text =>
+        {
+            if (mainWindow != null) mainWindow.Notice(text);
+            else Notify(text, ToolTipIcon.Info);
+        };
+        discord.Failed += error =>
+        {
+            if (mainWindow != null) Shell.ShellDialog.Tell(mainWindow, Shell.Text.ShareFailed, error);
+            else Notify($"{Shell.Text.ShareFailed}: {error}", ToolTipIcon.Warning);
+        };
 
         hotkey.Pressed += async () => await SaveClipAsync();
         RegisterHotkey();
@@ -467,6 +480,14 @@ sealed class TrayApp : ApplicationContext
             kbps => PipelineBuilder.SizedEncoderArgs(settings.CachedPipelineId, kbps)).Show();
     }
 
+    Task<string> CompressForDiscord(string clip)
+    {
+        if (ffmpeg is not { } path) throw new InvalidOperationException(T("Falta ffmpeg para achicar el clip.", "Shrinking the clip needs ffmpeg."));
+        var megabytes = settings.DiscordMegabytes;
+        var pipelineId = settings.CachedPipelineId;
+        return Task.Run(() => ClipEditor.ShareAsync(path, clip, megabytes, kbps => PipelineBuilder.SizedEncoderArgs(pipelineId, kbps)));
+    }
+
     PreviewSource PreviewFor(CaptureChoice choice)
     {
         if (ffmpeg is not { } path || caps == null || choice.Monitor is not { } monitor)
@@ -502,7 +523,7 @@ sealed class TrayApp : ApplicationContext
         if (mainWindow == null)
         {
             mainWindow = new Shell.MainWindow(new Shell.ShellServices(
-                () => settings, () => ffmpeg, OpenEditor, PreviewFor, () => pipeline?.Description, ApplySettings, PauseHotkey));
+                () => settings, () => ffmpeg, OpenEditor, PreviewFor, () => pipeline?.Description, ApplySettings, PauseHotkey, discord));
             mainWindow.Closed += (_, _) => mainWindow = null;
             mainWindow.SetStatus(status, tray.Icon == recordingIcon);
             mainWindow.Show();

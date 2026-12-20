@@ -23,6 +23,7 @@
             <MenuItem Header="{x:Static s:Text.Edit}" Tag="&#xE70F;" Click="OnEdit" />
             <MenuItem Header="{x:Static s:Text.ShowInFolder}" Tag="&#xE838;" Click="OnShowInFolder" />
             <MenuItem Header="{x:Static s:Text.CopyFile}" Tag="&#xE8C8;" Click="OnCopy" />
+            <MenuItem Header="{x:Static s:Text.ShareDiscord}" Tag="&#xE72D;" Click="OnShare" />
             <Separator />
             <MenuItem Header="{x:Static s:Text.Delete}" Tag="&#xE74D;" Click="OnDelete" />
           </ContextMenu>

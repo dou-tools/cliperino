@@ -37,7 +37,7 @@
 - **Solo el juego:** graba la ventana del juego o la pantalla entera, y el audio de toda la PC o solo el del juego.
 - **Tu voz, en su propia pista:** con el micrófono activado, los clips traen la mezcla y además el sistema y el micrófono por separado.
 - **Editor incluido:** recortá el clip, sacale tu voz o todo el audio, y cortá en el cuadro exacto.
-- **Listo para Discord:** comprime el clip para que entre en 10 MB (sin Nitro) o 50 MB (Nitro Basic).
+- **Listo para Discord:** con un botón achica el clip a 10 MB (sin Nitro), 50 MB (Nitro Basic) o 500 MB (Nitro) y lo copia para pegarlo en el chat.
 - **Ordenado:** una carpeta por juego y un límite de espacio opcional que manda los clips más viejos a la papelera.
 - **Privado:** sin cuenta, sin publicidad y sin nube. Solo se conecta para buscar actualizaciones y bajar ffmpeg, y verifica todo lo que descarga.
 
@@ -51,14 +51,15 @@ Más respuestas en las [preguntas frecuentes de la web](https://cliperino.lostdo
 <details>
 <summary><b>Ventana de Cliperino, bandeja y Ajustes</b></summary>
 
-- **Ventana de Cliperino:** con doble clic en el ícono de la bandeja (o con **Abrir Cliperino**) ves todos tus clips con miniaturas, agrupados por día y con filtro por juego. Con un clic se abre en el reproductor, y desde ahí lo editás, lo mostrás en su carpeta o lo mandás a la papelera. Con clic derecho también podés copiar el archivo para pegarlo donde quieras.
+- **Ventana de Cliperino:** con doble clic en el ícono de la bandeja (o con **Abrir Cliperino**) ves todos tus clips con miniaturas, agrupados por día y con filtro por juego. Con un clic se abre en el reproductor, y desde ahí lo compartís en Discord, lo editás, lo mostrás en su carpeta o lo mandás a la papelera. Con clic derecho también podés copiar el archivo para pegarlo donde quieras.
+- **Compartir en Discord:** achica el clip entero al tamaño elegido en Ajustes y lo copia, así que solo tenés que apretar Ctrl+V en el chat de Discord. La copia queda al lado del clip como `<clip>_10MB.mp4` y se reusa la próxima vez. Si el clip ya entra, lo copia tal cual.
 - El ícono de la bandeja cambia de color según el estado: 🔴 grabando, ⚪ desactivado, 🟠 detectando o guardando.
 - **Ctrl+Alt+F10** guarda los últimos N segundos en `Videos\Cliperino`, en una subcarpeta por juego (`Videos\Cliperino\VALORANT`, `Videos\Cliperino\cs2`…) si el juego está abierto. Cada juego puede tener un nombre propio (por ejemplo `THE FINALS` en vez de `Discovery.exe`), que se usa en la carpeta, en la bandeja y en el aviso. Al hacer clic en la notificación se abre el clip en la ventana de Cliperino.
 - Desde el menú de la bandeja se abre Cliperino, se activa o desactiva la repetición, se guarda un clip y se buscan actualizaciones.
 - **Ajustes** es una página de la ventana de Cliperino. Cuando cambiás algo, aparece una barra para guardar o descartar los cambios. Tiene cinco pestañas:
   - **Captura:** vista previa en vivo de lo que se graba, duración, modo, juegos (con su nombre), monitor y FPS.
   - **Audio:** el sonido de la PC (todo o solo el del juego), el micrófono y el desfase de audio.
-  - **Clips:** atajo, aviso, carpeta, si cada juego va en su carpeta y un límite de espacio opcional: al pasarlo, los clips más viejos van a la papelera. Solo cuenta los archivos que nombró Cliperino (`Cliperino_*.mp4`), así que un clip que renombres nunca se borra.
+  - **Clips:** atajo, aviso, tamaño para Discord, carpeta, si cada juego va en su carpeta y un límite de espacio opcional: al pasarlo, los clips más viejos van a la papelera. Solo cuenta los archivos que nombró Cliperino (`Cliperino_*.mp4`), así que un clip que renombres nunca se borra.
   - **Avanzado:** codificador, formato (H.264 o HEVC) y calidad. La calidad puede ser Baja, Equilibrada o Alta, y el bitrate se calcula solo según el monitor, los FPS y el formato; con Personalizada se pone a mano. Si la placa no puede grabar en HEVC, Cliperino usa H.264 y avisa.
   - **Extras:** inicio con Windows, actualizaciones, idioma (español o inglés, por defecto el de Windows), tema (claro, oscuro o el de Windows), versión y enlaces al proyecto. Cuando sale una versión nueva, Cliperino muestra sus novedades antes de actualizar: toma el texto de la release de GitHub y, si tiene secciones `EN:` y `ES:`, muestra la del idioma de la app.
 - La vista previa de la pestaña Captura solo corre mientras esa pestaña está visible. Si cambiás el monitor, el modo o los juegos, muestra cómo va a quedar antes de guardar, sin cortar la grabación.

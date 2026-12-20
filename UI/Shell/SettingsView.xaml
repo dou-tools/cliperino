@@ -181,6 +181,14 @@
                   <TextBlock Text="{x:Static s:Text.NoticeHint}" Style="{StaticResource RowHint}" />
                 </StackPanel>
               </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <ComboBox x:Name="DiscordSize" DockPanel.Dock="Right" Width="220" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.DiscordSize}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.DiscordSizeHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
             </StackPanel>
           </Border>
           <Border Style="{StaticResource Card}">

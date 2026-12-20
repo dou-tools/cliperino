@@ -8,7 +8,7 @@ namespace Cliperino.Capture;
 
 public sealed record ClipEdit(double Start, double End, bool RemoveAudio, bool RemoveMicrophone, bool Exact, bool Replace, int? MaxMegabytes);
 
-public sealed record ClipInfo(int AudioTracks, VideoCodec Codec, double Fps, Size Size)
+public sealed record ClipInfo(int AudioTracks, VideoCodec Codec, double Fps, Size Size, double Duration)
 {
     const int SeparateTracks = 3;
 
@@ -28,6 +28,7 @@ public static class ClipEditor
     const int MaxCompressedFps = 60;
     const int LowBitrateFps = 30;
     const int LowBitrateKbps = 3000;
+    const double SameDuration = 0.5;
     const double MinimumBitsPerPixel = 0.04;
     static readonly int[] Heights = [2160, 1440, 1080, 720, 480, 360];
     static readonly TimeSpan ExportTimeout = TimeSpan.FromMinutes(15);
@@ -39,11 +40,35 @@ public static class ClipEditor
         var (_, output) = await FfmpegProcess.RunAsync(ffmpeg, $"-hide_banner -nostdin -i \"{path}\"", ProbeTimeout);
         var fps = Regex.Match(output, @"Video:.*?([\d.]+) fps");
         var size = Regex.Match(output, @"Video:.*?, (\d{2,5})x(\d{2,5})");
+        var duration = Regex.Match(output, @"Duration: (\d+):(\d{2}):(\d{2}(?:\.\d+)?)");
         return new ClipInfo(
             Regex.Matches(output, @"Stream #\d+:\d+\S*: Audio:").Count,
             output.Contains("Video: hevc") ? VideoCodec.Hevc : VideoCodec.H264,
             fps.Success && double.TryParse(fps.Groups[1].Value, CultureInfo.InvariantCulture, out var value) ? value : 60,
-            size.Success ? new Size(int.Parse(size.Groups[1].Value), int.Parse(size.Groups[2].Value)) : new Size(1920, 1080));
+            size.Success ? new Size(int.Parse(size.Groups[1].Value), int.Parse(size.Groups[2].Value)) : new Size(1920, 1080),
+            duration.Success
+                ? int.Parse(duration.Groups[1].Value) * 3600 + int.Parse(duration.Groups[2].Value) * 60 + double.Parse(duration.Groups[3].Value, CultureInfo.InvariantCulture)
+                : 0);
+    }
+
+    public static async Task<string> ShareAsync(string ffmpeg, string input, int megabytes, Func<int, string> sizedEncoderArgs)
+    {
+        long limit = megabytes * BytesPerMegabyte;
+        if (new FileInfo(input).Length <= limit) return input;
+
+        var info = await ProbeAsync(ffmpeg, input);
+        if (info.Duration <= 0) throw new InvalidOperationException(T("No se pudo leer el clip.", "Couldn't read the clip."));
+        foreach (var copy in SizedCopies(input, megabytes))
+        {
+            if (new FileInfo(copy).Length <= limit && Math.Abs((await ProbeAsync(ffmpeg, copy)).Duration - info.Duration) < SameDuration)
+                return copy;
+        }
+
+        if (VideoKbps(limit, info.Duration, info.HasAudio ? CompressedAudioKbps : 0) < MinimumVideoKbps)
+            throw new InvalidOperationException(T($"El clip es muy largo para {megabytes} MB. Recortalo con Editar y compartí ese recorte.", $"The clip is too long for {megabytes} MB. Trim it with Edit and share that instead."));
+
+        var edit = new ClipEdit(0, info.Duration, false, false, false, false, megabytes);
+        return await ExportAsync(ffmpeg, input, edit, info, "", sizedEncoderArgs);
     }
 
     public static async Task<string> ExportAsync(
@@ -54,7 +79,7 @@ public static class ClipEditor
 
         var directory = Path.GetDirectoryName(input)!;
         var name = Path.GetFileNameWithoutExtension(input);
-        var fileName = edit.MaxMegabytes is { } mb ? $"{name}_{mb}MB.mp4" : T($"{name}_editado.mp4", $"{name}_edited.mp4");
+        var fileName = edit.MaxMegabytes is { } mb ? SizedName(input, mb) : T($"{name}_editado.mp4", $"{name}_edited.mp4");
         var target = edit.Replace
             ? Path.Combine(directory, $"{name}.editando.mp4")
             : ClipSaver.UniquePath(Path.Combine(directory, fileName));
@@ -92,7 +117,7 @@ public static class ClipEditor
         long limit = megabytes * BytesPerMegabyte;
         int audioKbps = edit.RemoveAudio || !info.HasAudio ? 0 : CompressedAudioKbps;
         var audio = audioKbps == 0 ? "-an" : $"-map 0:a:{(edit.RemoveMicrophone && info.SeparateMicrophone ? 1 : 0)} -c:a aac -b:a {audioKbps}k -ac 2";
-        int videoKbps = (int)(limit * 8 * SizeMargin / 1000 / duration) - audioKbps;
+        int videoKbps = VideoKbps(limit, duration, audioKbps);
         var (fps, height) = Fit(info, videoKbps);
         var filters = new List<string>();
         if (height < info.Size.Height) filters.Add($"scale=-2:{height}:flags=lanczos");
@@ -119,6 +144,19 @@ public static class ClipEditor
             videoKbps = (int)(videoKbps * limit * SizeMargin / size);
         }
     }
+
+    static string SizedName(string input, int megabytes) => $"{Path.GetFileNameWithoutExtension(input)}_{megabytes}MB.mp4";
+
+    static IEnumerable<string> SizedCopies(string input, int megabytes)
+    {
+        var name = Path.GetFileNameWithoutExtension(input);
+        var pattern = new Regex($@"^{Regex.Escape(name)}_{megabytes}MB(_\d+)?\.mp4$", RegexOptions.IgnoreCase);
+        return Directory.EnumerateFiles(Path.GetDirectoryName(input)!, $"{name}_{megabytes}MB*.mp4")
+            .Where(f => pattern.IsMatch(Path.GetFileName(f)))
+            .OrderByDescending(File.GetLastWriteTimeUtc);
+    }
+
+    static int VideoKbps(long limit, double duration, int audioKbps) => (int)(limit * 8 * SizeMargin / 1000 / duration) - audioKbps;
 
     static (int Fps, int Height) Fit(ClipInfo info, int videoKbps)
     {

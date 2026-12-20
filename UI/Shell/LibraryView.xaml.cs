@@ -197,6 +197,14 @@ sealed partial class LibraryView : UserControl, IDisposable
         (Window.GetWindow(this) as MainWindow)?.Notice(Text.Copied);
     }
 
+    void OnShare(object sender, RoutedEventArgs e)
+    {
+        var path = ItemOf(sender).Path;
+        if (services.Discord.IsBusy(path)) return;
+        (Window.GetWindow(this) as MainWindow)?.Notice(Text.SharePreparing);
+        services.Discord.Start(path);
+    }
+
     void OnDelete(object sender, RoutedEventArgs e)
     {
         if (ClipActions.Delete(Window.GetWindow(this), ItemOf(sender))) Reload();
