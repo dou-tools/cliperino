@@ -71,7 +71,7 @@ public static class ClipStorage
             .Concat(root.EnumerateDirectories("*", Options).SelectMany(d => d.EnumerateFiles(ClipPattern, Options)));
     }
 
-    static bool SendToRecycleBin(string path)
+    public static bool SendToRecycleBin(string path)
     {
         var operation = new SHFILEOPSTRUCT
         {

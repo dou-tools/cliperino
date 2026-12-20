@@ -35,6 +35,7 @@ static class Program
         }
 
         ApplicationConfiguration.Initialize();
+        Cliperino.UI.Shell.ShellHost.Initialize();
         Application.Run(new TrayApp());
         return 0;
     }

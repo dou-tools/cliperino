@@ -1,0 +1,113 @@
+<UserControl x:Class="Cliperino.UI.Shell.LibraryView" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="clr-namespace:Cliperino.UI.Shell">
+  <UserControl.Resources>
+    <BooleanToVisibilityConverter x:Key="Visible" />
+    <ItemsPanelTemplate x:Key="Wrap">
+      <WrapPanel />
+    </ItemsPanelTemplate>
+
+    <Style x:Key="Badge" TargetType="Border">
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="7,2" />
+      <Setter Property="Margin" Value="8" />
+    </Style>
+
+    <DataTemplate x:Key="ClipCard">
+      <Border x:Name="Card" Width="268" Margin="0,0,18,18" CornerRadius="12" Background="{DynamicResource Surface}"
+              BorderBrush="{DynamicResource Line}" BorderThickness="1" Cursor="Hand" MouseLeftButtonUp="OnCardClick">
+        <Border.ContextMenu>
+          <ContextMenu>
+            <MenuItem Header="{x:Static s:Text.Play}" Tag="&#xE768;" Click="OnPlay" />
+            <MenuItem Header="{x:Static s:Text.Edit}" Tag="&#xE70F;" Click="OnEdit" />
+            <MenuItem Header="{x:Static s:Text.ShowInFolder}" Tag="&#xE838;" Click="OnShowInFolder" />
+            <MenuItem Header="{x:Static s:Text.CopyFile}" Tag="&#xE8C8;" Click="OnCopy" />
+            <Separator />
+            <MenuItem Header="{x:Static s:Text.Delete}" Tag="&#xE74D;" Click="OnDelete" />
+          </ContextMenu>
+        </Border.ContextMenu>
+        <StackPanel>
+          <Grid Height="151">
+            <Border CornerRadius="11,11,0,0" Background="{DynamicResource Placeholder}" />
+            <Border CornerRadius="11,11,0,0">
+              <Border.Background>
+                <ImageBrush ImageSource="{Binding Thumbnail}" Stretch="UniformToFill" />
+              </Border.Background>
+            </Border>
+            <Border x:Name="Shade" CornerRadius="11,11,0,0" Background="#40000000" Opacity="0" />
+            <Border x:Name="PlayIcon" Width="46" Height="46" CornerRadius="23" Background="#E0111214" Opacity="0"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+              <TextBlock Text="&#xE768;" FontFamily="{DynamicResource IconFont}" FontSize="17" Foreground="White"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,0,0,0" />
+            </Border>
+            <Border Style="{StaticResource Badge}" HorizontalAlignment="Left" VerticalAlignment="Top" Background="{DynamicResource Accent}"
+                    Visibility="{Binding HasKind, Converter={StaticResource Visible}}">
+              <TextBlock Text="{Binding Kind}" FontSize="11.5" FontWeight="SemiBold" Foreground="White" />
+            </Border>
+            <Border x:Name="Length" Style="{StaticResource Badge}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="#B8000000">
+              <TextBlock Text="{Binding DurationText}" FontSize="12" FontWeight="SemiBold" Foreground="White" />
+            </Border>
+          </Grid>
+          <StackPanel Margin="14,11,14,13">
+            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding Subtitle}" Style="{StaticResource Hint}" Margin="0,3,0,0" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <DataTemplate.Triggers>
+        <Trigger SourceName="Card" Property="IsMouseOver" Value="True">
+          <Setter TargetName="Card" Property="Background" Value="{DynamicResource SurfaceHover}" />
+          <Setter TargetName="PlayIcon" Property="Opacity" Value="1" />
+          <Setter TargetName="Shade" Property="Opacity" Value="1" />
+        </Trigger>
+        <DataTrigger Binding="{Binding DurationText}" Value="">
+          <Setter TargetName="Length" Property="Visibility" Value="Collapsed" />
+        </DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <DockPanel Margin="36,28,36,0">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+        <TextBox x:Name="Search" Style="{StaticResource Search}" Width="260" />
+        <Button x:Name="OpenFolderButton" Style="{StaticResource Outline}" Margin="10,0,0,0">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE838;" />
+            <TextBlock x:Name="OpenFolderText" Margin="8,0,0,0" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+      <StackPanel>
+        <TextBlock x:Name="Heading" Style="{StaticResource Title}" />
+        <TextBlock x:Name="Summary" Style="{StaticResource Hint}" Margin="0,4,0,0" />
+      </StackPanel>
+    </DockPanel>
+
+    <WrapPanel x:Name="Games" Grid.Row="1" Margin="36,20,36,0" />
+
+    <ScrollViewer x:Name="Scroll" Grid.Row="2" Margin="0,10,0,0" VerticalScrollBarVisibility="Auto" Focusable="False">
+      <StackPanel Margin="36,4,18,28">
+        <StackPanel x:Name="Groups" />
+        <Button x:Name="MoreButton" Style="{StaticResource Outline}" HorizontalAlignment="Center" Margin="0,6,0,0" Padding="18,8" />
+      </StackPanel>
+    </ScrollViewer>
+
+    <StackPanel x:Name="EmptyState" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,70" Visibility="Collapsed">
+      <Border Width="64" Height="64" CornerRadius="32" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1">
+        <TextBlock Text="&#xE714;" FontFamily="{DynamicResource IconFont}" FontSize="24" Foreground="{DynamicResource Muted}"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Border>
+      <TextBlock x:Name="EmptyTitle" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,0" />
+      <TextBlock x:Name="EmptyText" Style="{StaticResource Hint}" HorizontalAlignment="Center" TextAlignment="Center"
+                 TextWrapping="Wrap" MaxWidth="380" Margin="0,6,0,0" />
+    </StackPanel>
+  </Grid>
+</UserControl>
