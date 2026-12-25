@@ -38,6 +38,7 @@ sealed class TrayApp : ApplicationContext
     Version? notifiedVersion;
     bool updating;
     SettingsForm? settingsForm;
+    Shell.MainWindow? mainWindow;
     bool starting, saving, retriedAfterFailure, warnedNoHevc;
     Action? balloonClick;
 
@@ -51,10 +52,11 @@ sealed class TrayApp : ApplicationContext
         saveItem = new ToolStripMenuItem(T("Guardar clip", "Save clip"), null, async (_, _) => await SaveClipAsync()) { Enabled = false };
         updateItem = new ToolStripMenuItem(T("Buscar actualizaciones", "Check for updates"), null, async (_, _) => await OnUpdateItemAsync()) { Visible = !Channel.IsStore };
         var menu = new ContextMenuStrip();
+        var openItem = new ToolStripMenuItem(T("Abrir Cliperino", "Open Cliperino"), null, (_, _) => OpenMain()) { Font = new Font(menu.Font, FontStyle.Bold) };
         menu.Items.AddRange(new ToolStripItem[]
         {
             statusItem, pipelineItem, new ToolStripSeparator(),
-            toggleItem, saveItem,
+            openItem, toggleItem, saveItem,
             new ToolStripMenuItem(T("Editar clip…", "Edit clip…"), null, (_, _) => PickClipToEdit()),
             new ToolStripMenuItem(T("Abrir carpeta de clips", "Open clips folder"), null, (_, _) => OpenClipsFolder()),
             new ToolStripMenuItem(T("Ajustes…", "Settings…"), null, (_, _) => ShowSettings()),
@@ -65,7 +67,7 @@ sealed class TrayApp : ApplicationContext
         ui = SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext();
 
         tray = new NotifyIcon { Icon = idleIcon, Text = "Cliperino", ContextMenuStrip = menu, Visible = true };
-        tray.DoubleClick += (_, _) => OpenClipsFolder();
+        tray.DoubleClick += (_, _) => OpenMain();
         tray.BalloonTipClicked += (_, _) => balloonClick?.Invoke();
 
         hotkey.Pressed += async () => await SaveClipAsync();
@@ -321,7 +323,7 @@ sealed class TrayApp : ApplicationContext
             Feedback($"{T("Clip guardado", "Clip saved")} · {FormatDuration((int)Math.Round(clip.Duration.TotalSeconds))}", null, () =>
             {
                 SystemSounds.Asterisk.Play();
-                Notify(T("Clip guardado. Hacé clic acá para recortarlo.", "Clip saved. Click here to trim it."), ToolTipIcon.Info, () => OpenEditor(clip.Path));
+                Notify(T("Clip guardado. Hacé clic acá para verlo.", "Clip saved. Click here to watch it."), ToolTipIcon.Info, () => OpenMain(clip.Path));
             });
             if (settings.LimitStorage) await Task.Run(() => ClipStorage.Trim(settings.OutputFolder, settings.MaxStorageGb, clip.Path));
         }
@@ -360,6 +362,7 @@ sealed class TrayApp : ApplicationContext
             warnedNoHevc = false;
             settings = updated;
             settings.Save();
+            mainWindow?.Refresh();
             if (startupChanged || !Channel.IsStore) _ = ApplyStartWithWindowsAsync();
             StartUpdateChecks();
             if (restart)
@@ -531,8 +534,26 @@ sealed class TrayApp : ApplicationContext
         Process.Start("explorer.exe", $"\"{settings.OutputFolder}\"");
     }
 
+    void OpenMain(string? clip = null)
+    {
+        if (mainWindow == null)
+        {
+            mainWindow = new Shell.MainWindow(new Shell.ShellServices(() => settings, () => ffmpeg, OpenEditor, () => ShowSettings()));
+            mainWindow.Closed += (_, _) => mainWindow = null;
+            mainWindow.SetStatus(statusItem.Text ?? "", tray.Icon == recordingIcon);
+            mainWindow.Show();
+        }
+        else
+        {
+            if (mainWindow.WindowState == System.Windows.WindowState.Minimized) mainWindow.WindowState = System.Windows.WindowState.Normal;
+            mainWindow.Activate();
+        }
+        if (clip != null) mainWindow.ShowClip(clip);
+    }
+
     void ExitApp()
     {
+        mainWindow?.Close();
         gameWatcher.Dispose();
         updateTimer.Dispose();
         StopReplay();
@@ -551,6 +572,7 @@ sealed class TrayApp : ApplicationContext
         var tip = $"Cliperino - {text}";
         tray.Text = tip.Length > 127 ? tip[..127] : tip;
         tray.Icon = icon;
+        mainWindow?.SetStatus(text, icon == recordingIcon);
     }
 
     void UpdateMenu()

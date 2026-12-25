@@ -10,10 +10,14 @@ static class Theme
 
     public static Color PreviewBackground => IsDark ? Color.FromArgb(12, 12, 12) : Color.FromArgb(32, 32, 32);
 
-    public static void Apply(ColorTheme theme) => Application.SetColorMode(theme switch
+    public static void Apply(ColorTheme theme)
     {
-        ColorTheme.Light => SystemColorMode.Classic,
-        ColorTheme.Dark => SystemColorMode.Dark,
-        _ => SystemColorMode.System,
-    });
+        Application.SetColorMode(theme switch
+        {
+            ColorTheme.Light => SystemColorMode.Classic,
+            ColorTheme.Dark => SystemColorMode.Dark,
+            _ => SystemColorMode.System,
+        });
+        Shell.ShellHost.ApplyTheme();
+    }
 }

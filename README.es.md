@@ -49,8 +49,9 @@
 Más respuestas en las [preguntas frecuentes de la web](https://cliperino.lostdou.dev/#faq).
 
 <details>
-<summary><b>Bandeja y Ajustes</b></summary>
+<summary><b>Ventana de Cliperino, bandeja y Ajustes</b></summary>
 
+- **Ventana de Cliperino:** con doble clic en el ícono de la bandeja (o con **Abrir Cliperino**) ves todos tus clips con miniaturas, agrupados por día y con filtro por juego. Con un clic se abre en el reproductor, y desde ahí lo editás, lo mostrás en su carpeta o lo mandás a la papelera. Con clic derecho también podés copiar el archivo para pegarlo donde quieras.
 - El ícono de la bandeja cambia de color según el estado: 🔴 grabando, ⚪ desactivado, 🟠 detectando o guardando.
 - **Ctrl+Alt+F10** guarda los últimos N segundos en `Videos\Cliperino`, en una subcarpeta por juego (`Videos\Cliperino\VALORANT`, `Videos\Cliperino\cs2`…) si el juego está abierto. Cada juego puede tener un nombre propio (por ejemplo `THE FINALS` en vez de `Discovery.exe`), que se usa en la carpeta, en la bandeja y en el aviso. Al hacer clic en la notificación se abre el editor para recortarlo.
 - Desde el menú de la bandeja se activa o desactiva la repetición, se guarda un clip, se edita un clip, se abre la carpeta y se entra a los **Ajustes**.
