@@ -9,8 +9,9 @@ Cliperino es una app gratis de repetición instantánea para Windows 10 y 11 (64
 - Instant replay: keeps from 5 seconds to 20 minutes ready (1 minute by default) and saves it with a shortcut.
 - Records the game window or the whole screen, with the whole PC's audio or just the game's.
 - Optional microphone on its own audio track: clips have the mix, the system audio and the microphone as separate tracks.
-- Built-in editor to trim clips, remove the microphone or all the audio.
-- Discord compression: "Up to 10 MB" (no Nitro) or "Up to 50 MB" (Nitro Basic); it lowers resolution or frame rate only when needed.
+- Cliperino window with all your clips: thumbnails, grouped by day, with your games in a side bar to filter them, and a built-in player.
+- Built-in editor to trim clips and set the PC and microphone volume separately (0 % to 200 %), with a live preview of the mix.
+- Share on Discord: one button shrinks the clip to 10 MB (no Nitro), 50 MB (Nitro Basic) or 500 MB (Nitro) and copies it to paste in the chat; it lowers resolution or frame rate only when needed.
 - Saves each game's clips in its own folder, like Videos\Cliperino\VALORANT.
 - Optional space limit: above it, the oldest clips go to the Recycle Bin. Clips you renamed are never removed.
 - On-screen notice when recording starts or stops and when a clip is saved.

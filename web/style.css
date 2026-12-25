@@ -236,6 +236,10 @@ h3 { font-size: 18px; margin: 0 0 6px; }
 .tilt { perspective: 1600px; }
 .tilt img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55); transform-origin: 50% 100%; transform: rotateX(calc((1 - var(--in)) * 28deg)) scale(calc(0.88 + var(--in) * 0.12)); opacity: calc(0.3 + var(--in) * 0.7); }
 
+.find { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; }
+.find .scene-text { order: 2; }
+.find .tilt img { transform-origin: 100% 50%; transform: rotateY(calc((1 - var(--in)) * -30deg)) translateX(calc((1 - var(--in)) * -40px)) scale(calc(0.9 + var(--in) * 0.1)); }
+
 .extras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
 .card p { margin: 0; color: var(--muted); }
@@ -327,7 +331,8 @@ footer a:hover { color: var(--text); }
 .summary { padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; }
 
 @media (max-width: 860px) {
-  .save { grid-template-columns: 1fr; gap: 32px; }
+  .save, .find { grid-template-columns: 1fr; gap: 32px; }
+  .find .scene-text { order: 0; }
   .screen { transform: rotateY(calc(-22deg + var(--in) * 16deg)) rotateX(calc(12deg - var(--in) * 9deg)) scale(calc(0.88 + var(--in) * 0.12)); }
   .layers { height: 78vw; }
   .layer { width: 54%; transform: rotateY(22deg) rotateX(5deg) translateX(calc(var(--in) * var(--x))) translateZ(calc(var(--in) * var(--z))); }
