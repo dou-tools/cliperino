@@ -3,7 +3,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
-using RadioButton = System.Windows.Controls.RadioButton;
 using UserControl = System.Windows.Controls.UserControl;
 
 namespace Cliperino.UI.Shell;
@@ -23,6 +22,11 @@ sealed partial class LibraryView : UserControl, IDisposable
     int generation;
 
     public event Action<ClipItem>? Open;
+    public event Action? GamesChanged;
+
+    public IReadOnlyList<(string Name, int Count)> Games { get; private set; } = [];
+    public int Total => clips.Count;
+    public string Game => game;
 
     public LibraryView(ShellServices services)
     {
@@ -86,7 +90,7 @@ sealed partial class LibraryView : UserControl, IDisposable
         }
         clips = scanned;
         Watch(folder);
-        BuildChips();
+        UpdateGames();
         Render();
         _ = Task.Run(() => ThumbnailCache.Prune(scanned));
     }
@@ -121,26 +125,20 @@ sealed partial class LibraryView : UserControl, IDisposable
         watcher.EnableRaisingEvents = true;
     }
 
-    void BuildChips()
+    public void Filter(string value)
     {
-        var games = clips.GroupBy(c => c.Game).OrderByDescending(g => g.Count()).ThenBy(g => g.Key).ToList();
-        if (game.Length > 0 && games.All(g => g.Key != game)) game = "";
-        Games.Children.Clear();
-        Games.Children.Add(Chip($"{Text.All}  {clips.Count}", ""));
-        foreach (var group in games) Games.Children.Add(Chip($"{group.Key}  {group.Count()}", group.Key));
-        Games.Visibility = clips.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (value == game) return;
+        game = value;
+        limit = PageSize;
+        Render();
+        Scroll.ScrollToTop();
     }
 
-    RadioButton Chip(string label, string value)
+    void UpdateGames()
     {
-        var chip = new RadioButton { Content = label, Style = (Style)FindResource("Chip"), GroupName = "Games", IsChecked = value == game };
-        chip.Checked += (_, _) =>
-        {
-            game = value;
-            limit = PageSize;
-            Render();
-        };
-        return chip;
+        Games = clips.GroupBy(c => c.Game).OrderByDescending(g => g.Count()).ThenBy(g => g.Key).Select(g => (g.Key, g.Count())).ToList();
+        if (game.Length > 0 && Games.All(g => g.Name != game)) game = "";
+        GamesChanged?.Invoke();
     }
 
     List<ClipItem> Visible()
@@ -155,6 +153,7 @@ sealed partial class LibraryView : UserControl, IDisposable
     void Render()
     {
         var visible = Visible();
+        Heading.Text = game.Length > 0 ? game : Text.Clips;
         Summary.Text = Text.Summary(visible.Count, Format.Size(visible.Sum(c => c.Size)));
         Groups.Children.Clear();
         var shown = visible.Take(limit).ToList();
@@ -195,6 +194,14 @@ sealed partial class LibraryView : UserControl, IDisposable
     {
         ClipActions.Copy(ItemOf(sender).Path);
         (Window.GetWindow(this) as MainWindow)?.Notice(Text.Copied);
+    }
+
+    void OnShare(object sender, RoutedEventArgs e)
+    {
+        var path = ItemOf(sender).Path;
+        if (services.Discord.IsBusy(path)) return;
+        (Window.GetWindow(this) as MainWindow)?.Notice(Text.SharePreparing);
+        services.Discord.Start(path);
     }
 
     void OnDelete(object sender, RoutedEventArgs e)

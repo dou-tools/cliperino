@@ -38,6 +38,8 @@ public sealed class AppSettings
     public bool CaptureMicrophone { get; set; }
     public string? MicrophoneDeviceId { get; set; }
     public int AudioOffsetMs { get; set; }
+    public int SystemVolume { get; set; } = 100;
+    public int MicrophoneVolume { get; set; } = 100;
     public bool StartWithWindows { get; set; }
     public bool StartReplayOnLaunch { get; set; } = true;
     public bool CheckForUpdates { get; set; } = true;
@@ -47,6 +49,7 @@ public sealed class AppSettings
     public bool FolderPerGame { get; set; } = true;
     public bool LimitStorage { get; set; }
     public int MaxStorageGb { get; set; } = 50;
+    public int DiscordMegabytes { get; set; } = 10;
 
     public string? CachedPipelineId { get; set; }
     public VideoCodec? CachedPipelineCodec { get; set; }
@@ -103,7 +106,10 @@ public sealed class AppSettings
         Fps = Fps is 30 or 60 or 120 ? Fps : 60;
         BitrateMbps = Math.Clamp(BitrateMbps, 2, 150);
         AudioOffsetMs = Math.Clamp(AudioOffsetMs, -2000, 2000);
+        SystemVolume = Math.Clamp(SystemVolume, 0, 200);
+        MicrophoneVolume = Math.Clamp(MicrophoneVolume, 0, 200);
         MaxStorageGb = Math.Clamp(MaxStorageGb, 1, 10000);
+        DiscordMegabytes = DiscordMegabytes is 10 or 50 or 500 ? DiscordMegabytes : 10;
         if (string.IsNullOrWhiteSpace(OutputFolder)) OutputFolder = AppPaths.DefaultClips;
         if (string.IsNullOrWhiteSpace(Hotkey)) Hotkey = "Ctrl+Alt+F10";
         GameExecutables = GameExecutables?.Select(g => g.Trim()).Where(g => g.Length > 0).ToList() ?? [];

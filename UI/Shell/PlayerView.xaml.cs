@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using KeyEventArgs = System.Windows.Input.KeyEventArgs;
 using UserControl = System.Windows.Controls.UserControl;
@@ -11,6 +12,7 @@ sealed partial class PlayerView : UserControl
 {
     const double CornerRadius = 14;
     const double SeekStep = 5;
+    const double DefaultVolume = 0.8;
     const string PlayIcon = "\uE768";
     const string PauseIcon = "\uE769";
     const string VolumeIcon = "\uE767";
@@ -18,10 +20,12 @@ sealed partial class PlayerView : UserControl
 
     readonly ShellServices services;
     readonly DispatcherTimer ticker = new() { Interval = TimeSpan.FromMilliseconds(100) };
+    readonly DoubleAnimation spin = new(0, 360, TimeSpan.FromSeconds(0.9)) { RepeatBehavior = RepeatBehavior.Forever };
     ClipItem? clip;
     bool playing;
     bool dragging;
     bool updating;
+    double unmutedVolume = DefaultVolume;
 
     public event Action? Back;
     public event Action? Deleted;
@@ -32,6 +36,7 @@ sealed partial class PlayerView : UserControl
         InitializeComponent();
         BackText.Text = Text.Clips;
         EditText.Text = Text.Edit;
+        ShareText.Text = Text.ShareDiscord;
         FolderText.Text = Text.ShowInFolder;
         DeleteButton.ToolTip = Text.Delete;
         ErrorTitle.Text = Text.CantPlay;
@@ -40,6 +45,7 @@ sealed partial class PlayerView : UserControl
 
         Stage.SizeChanged += (_, e) => Stage.Clip = new RectangleGeometry(new Rect(e.NewSize), CornerRadius, CornerRadius);
         BackButton.Click += (_, _) => Back?.Invoke();
+        ShareButton.Click += (_, _) => { if (clip != null) services.Discord.Start(clip.Path); };
         EditButton.Click += (_, _) =>
         {
             if (clip == null) return;
@@ -94,13 +100,19 @@ sealed partial class PlayerView : UserControl
         VolumeBar.ValueChanged += (_, _) =>
         {
             Media.Volume = VolumeBar.Value;
-            Media.IsMuted = false;
             VolumeGlyph.Text = VolumeBar.Value > 0 ? VolumeIcon : MuteIcon;
         };
         MuteButton.Click += (_, _) =>
         {
-            Media.IsMuted = !Media.IsMuted;
-            VolumeGlyph.Text = Media.IsMuted ? MuteIcon : VolumeIcon;
+            if (VolumeBar.Value > 0)
+            {
+                unmutedVolume = VolumeBar.Value;
+                VolumeBar.Value = 0;
+            }
+            else
+            {
+                VolumeBar.Value = unmutedVolume > 0 ? unmutedVolume : DefaultVolume;
+            }
         };
         ticker.Tick += (_, _) =>
         {
@@ -125,6 +137,17 @@ sealed partial class PlayerView : UserControl
         Media.Source = new Uri(item.Path);
         Play();
         ticker.Start();
+        ShowShare();
+    }
+
+    public void ShowShare()
+    {
+        bool busy = clip != null && services.Discord.IsBusy(clip.Path);
+        ShareButton.IsHitTestVisible = !busy;
+        ShareText.Text = busy ? Text.Preparing : Text.ShareDiscord;
+        ShareGlyph.Visibility = busy ? Visibility.Collapsed : Visibility.Visible;
+        Spinner.Visibility = busy ? Visibility.Visible : Visibility.Collapsed;
+        SpinnerAngle.BeginAnimation(RotateTransform.AngleProperty, busy ? spin : null);
     }
 
     public void Stop()

@@ -23,6 +23,7 @@
             <MenuItem Header="{x:Static s:Text.Edit}" Tag="&#xE70F;" Click="OnEdit" />
             <MenuItem Header="{x:Static s:Text.ShowInFolder}" Tag="&#xE838;" Click="OnShowInFolder" />
             <MenuItem Header="{x:Static s:Text.CopyFile}" Tag="&#xE8C8;" Click="OnCopy" />
+            <MenuItem Header="{x:Static s:Text.ShareDiscord}" Tag="&#xE72D;" Click="OnShare" />
             <Separator />
             <MenuItem Header="{x:Static s:Text.Delete}" Tag="&#xE74D;" Click="OnDelete" />
           </ContextMenu>
@@ -91,9 +92,7 @@
       </StackPanel>
     </DockPanel>
 
-    <WrapPanel x:Name="Games" Grid.Row="1" Margin="36,20,36,0" />
-
-    <ScrollViewer x:Name="Scroll" Grid.Row="2" Margin="0,10,0,0" VerticalScrollBarVisibility="Auto" Focusable="False">
+    <ScrollViewer x:Name="Scroll" Grid.Row="2" Margin="0,18,0,0" VerticalScrollBarVisibility="Auto" Focusable="False">
       <StackPanel Margin="36,4,18,28">
         <StackPanel x:Name="Groups" />
         <Button x:Name="MoreButton" Style="{StaticResource Outline}" HorizontalAlignment="Center" Margin="0,6,0,0" Padding="18,8" />

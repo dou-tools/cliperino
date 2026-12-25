@@ -8,8 +8,6 @@ static class Theme
 
     public static bool IsDark => Application.IsDarkModeEnabled;
 
-    public static Color PreviewBackground => IsDark ? Color.FromArgb(12, 12, 12) : Color.FromArgb(32, 32, 32);
-
     public static void Apply(ColorTheme theme)
     {
         Application.SetColorMode(theme switch

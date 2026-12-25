@@ -1,0 +1,374 @@
+<UserControl x:Class="Cliperino.UI.Shell.SettingsView" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="clr-namespace:Cliperino.UI.Shell">
+  <UserControl.Resources>
+    <BooleanToVisibilityConverter x:Key="Visible" />
+    <DataTemplate x:Key="GameRow">
+      <DockPanel Margin="0,0,0,2" Background="Transparent">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button Style="{StaticResource Ghost}" Padding="9,7" ToolTip="{x:Static s:Text.Rename}" Click="OnRenameGame">
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE70F;" FontSize="13" />
+          </Button>
+          <Button Style="{StaticResource Ghost}" Padding="9,7" ToolTip="{x:Static s:Text.Remove}" Click="OnRemoveGame">
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE711;" FontSize="13" />
+          </Button>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Text="{Binding Name}" FontSize="14" />
+          <TextBlock Text="{Binding Executable}" Margin="10,0,0,0" FontSize="12.5" Foreground="{DynamicResource Faint}" VerticalAlignment="Center"
+                     Visibility="{Binding HasAlias, Converter={StaticResource Visible}}" />
+        </StackPanel>
+      </DockPanel>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <StackPanel Margin="36,28,36,0">
+      <TextBlock Text="{x:Static s:Text.Settings}" Style="{StaticResource Title}" />
+      <TextBlock Text="{x:Static s:Text.SettingsHint}" Style="{StaticResource Hint}" Margin="0,4,0,0" />
+    </StackPanel>
+
+    <WrapPanel Grid.Row="1" Margin="36,20,36,0">
+      <RadioButton x:Name="CaptureTab" Style="{StaticResource Chip}" GroupName="SettingsTabs" Content="{x:Static s:Text.TabCapture}" IsChecked="True" />
+      <RadioButton x:Name="AudioTab" Style="{StaticResource Chip}" GroupName="SettingsTabs" Content="{x:Static s:Text.TabAudio}" />
+      <RadioButton x:Name="ClipsTab" Style="{StaticResource Chip}" GroupName="SettingsTabs" Content="{x:Static s:Text.TabClips}" />
+      <RadioButton x:Name="AdvancedTab" Style="{StaticResource Chip}" GroupName="SettingsTabs" Content="{x:Static s:Text.TabAdvanced}" />
+      <RadioButton x:Name="ExtrasTab" Style="{StaticResource Chip}" GroupName="SettingsTabs" Content="{x:Static s:Text.TabExtras}" />
+    </WrapPanel>
+
+    <ScrollViewer x:Name="Scroll" Grid.Row="2" Margin="0,10,0,0" VerticalScrollBarVisibility="Auto" Focusable="False">
+      <Grid x:Name="Body" Margin="36,6,24,28" HorizontalAlignment="Left">
+
+        <StackPanel x:Name="CapturePage">
+          <Border Style="{StaticResource Card}" Padding="20,18">
+            <DockPanel>
+              <Border DockPanel.Dock="Left" Width="400" Height="225" CornerRadius="10" Background="Black" x:Name="PreviewFrame">
+                <Grid>
+                  <TextBlock x:Name="PreviewEmpty" Text="{x:Static s:Text.NoPicture}" Foreground="#8C9099" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                  <Image x:Name="PreviewImage" Stretch="Uniform" />
+                </Grid>
+              </Border>
+              <StackPanel Margin="22,4,0,0">
+                <TextBlock Text="{x:Static s:Text.LivePreview}" Style="{StaticResource RowTitle}" FontWeight="SemiBold" />
+                <TextBlock x:Name="PreviewCaption" Style="{StaticResource RowHint}" />
+              </StackPanel>
+            </DockPanel>
+          </Border>
+
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <DockPanel Style="{StaticResource Row}">
+                <StackPanel DockPanel.Dock="Right" Style="{StaticResource RowControls}">
+                  <s:NumberBox x:Name="Seconds" Minimum="5" Maximum="1200" Step="5" />
+                  <TextBlock x:Name="SecondsText" Style="{StaticResource Hint}" Margin="12,0,0,0" VerticalAlignment="Center" Width="70" />
+                </StackPanel>
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.SaveLast}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.SaveLastHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <ComboBox x:Name="CaptureMode" DockPanel.Dock="Right" Width="390" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.CaptureWhat}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.CaptureWhatHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <ComboBox x:Name="Monitor" DockPanel.Dock="Right" Width="390" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.Monitor}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.MonitorHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <ComboBox x:Name="Fps" DockPanel.Dock="Right" Width="110" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.Fps}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.FpsHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+            </StackPanel>
+          </Border>
+
+          <Border x:Name="GamesCard" Style="{StaticResource Card}" Padding="20,4,20,16">
+            <StackPanel>
+              <DockPanel Style="{StaticResource Row}">
+                <Button x:Name="AddGameButton" DockPanel.Dock="Right" Style="{StaticResource Outline}" VerticalAlignment="Center">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" FontSize="12" />
+                    <TextBlock Text="{x:Static s:Text.AddGame}" Margin="8,0,0,0" />
+                  </StackPanel>
+                </Button>
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.Games}" Style="{StaticResource RowTitle}" />
+                  <TextBlock x:Name="GamesHint" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+              <Border CornerRadius="10" BorderBrush="{DynamicResource Line}" BorderThickness="1" Padding="12,6">
+                <Grid>
+                  <ItemsControl x:Name="GameList" ItemTemplate="{StaticResource GameRow}" Focusable="False" />
+                  <TextBlock x:Name="NoGames" Text="{x:Static s:Text.NoGames}" Style="{StaticResource Hint}" Margin="2,10" Visibility="Collapsed" />
+                </Grid>
+              </Border>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <StackPanel x:Name="AudioPage" Visibility="Collapsed">
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <DockPanel Style="{StaticResource Row}">
+                <StackPanel DockPanel.Dock="Right" Style="{StaticResource RowControls}">
+                  <ComboBox x:Name="AudioSource" Width="260" Margin="0,0,16,0" />
+                  <CheckBox x:Name="SystemAudio" Style="{StaticResource Toggle}" />
+                </StackPanel>
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.PcSound}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.PcSoundHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <StackPanel DockPanel.Dock="Right" Style="{StaticResource RowControls}">
+                  <ComboBox x:Name="MicDevice" Width="260" Margin="0,0,16,0" />
+                  <CheckBox x:Name="Mic" Style="{StaticResource Toggle}" />
+                </StackPanel>
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.Mic}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.MicHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <s:NumberBox x:Name="Offset" DockPanel.Dock="Right" Minimum="-2000" Maximum="2000" Step="10" VerticalAlignment="Center" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.Offset}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.OffsetHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <DockPanel Style="{StaticResource Row}">
+                <StackPanel DockPanel.Dock="Right" Style="{StaticResource RowControls}">
+                  <Slider x:Name="PcVolume" Style="{StaticResource Seek}" Width="220" Minimum="0" Maximum="200" TickFrequency="5" IsSnapToTickEnabled="True" />
+                  <TextBlock x:Name="PcVolumeText" Width="48" Margin="12,0,0,0" TextAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource Muted}" />
+                </StackPanel>
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.PcVolume}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.PcVolumeHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <StackPanel DockPanel.Dock="Right" Style="{StaticResource RowControls}">
+                  <Slider x:Name="MicVolume" Style="{StaticResource Seek}" Width="220" Minimum="0" Maximum="200" TickFrequency="5" IsSnapToTickEnabled="True" />
+                  <TextBlock x:Name="MicVolumeText" Width="48" Margin="12,0,0,0" TextAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource Muted}" />
+                </StackPanel>
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.MicVolume}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.MicVolumeHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <StackPanel x:Name="ClipsPage" Visibility="Collapsed">
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <DockPanel Style="{StaticResource Row}">
+                <TextBox x:Name="Hotkey" DockPanel.Dock="Right" Style="{StaticResource Field}" Width="200" IsReadOnly="True" IsReadOnlyCaretVisible="False"
+                         VerticalAlignment="Center" Cursor="Hand" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.HotkeyTitle}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.HotkeyHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <ComboBox x:Name="Feedback" DockPanel.Dock="Right" Width="220" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.Notice}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.NoticeHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <ComboBox x:Name="DiscordSize" DockPanel.Dock="Right" Width="220" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.DiscordSize}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.DiscordSizeHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <DockPanel Style="{StaticResource Row}">
+                <Button x:Name="FolderButton" DockPanel.Dock="Right" Style="{StaticResource Outline}" VerticalAlignment="Center">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE838;" />
+                    <TextBlock Text="{x:Static s:Text.ChangeFolder}" Margin="8,0,0,0" />
+                  </StackPanel>
+                </Button>
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.Folder}" Style="{StaticResource RowTitle}" />
+                  <TextBlock x:Name="FolderPath" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <CheckBox x:Name="FolderPerGame" DockPanel.Dock="Right" Style="{StaticResource Toggle}" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.FolderPerGame}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.FolderPerGameHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <StackPanel DockPanel.Dock="Right" Style="{StaticResource RowControls}">
+                  <s:NumberBox x:Name="MaxStorage" Minimum="1" Maximum="10000" Step="5" />
+                  <TextBlock Text="GB" Style="{StaticResource Hint}" Margin="10,0,16,0" VerticalAlignment="Center" />
+                  <CheckBox x:Name="LimitStorage" Style="{StaticResource Toggle}" />
+                </StackPanel>
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.Limit}" Style="{StaticResource RowTitle}" />
+                  <TextBlock x:Name="StorageHint" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <StackPanel x:Name="AdvancedPage" Visibility="Collapsed">
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <DockPanel Style="{StaticResource Row}">
+                <ComboBox x:Name="Encoder" DockPanel.Dock="Right" Width="390" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.Encoder}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.EncoderHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <Button x:Name="RedetectButton" DockPanel.Dock="Right" Style="{StaticResource Outline}" VerticalAlignment="Center" Content="{x:Static s:Text.Redetect}" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.InUse}" Style="{StaticResource RowTitle}" />
+                  <TextBlock x:Name="Detected" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <ComboBox x:Name="Codec" DockPanel.Dock="Right" Width="390" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.FormatTitle}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.FormatHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <ComboBox x:Name="Quality" DockPanel.Dock="Right" Width="390" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.Quality}" Style="{StaticResource RowTitle}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <s:NumberBox x:Name="Bitrate" DockPanel.Dock="Right" Minimum="2" Maximum="150" Step="1" VerticalAlignment="Center" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.Bitrate}" Style="{StaticResource RowTitle}" />
+                  <TextBlock x:Name="BitrateHint" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <StackPanel x:Name="ExtrasPage" Visibility="Collapsed">
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <DockPanel Style="{StaticResource Row}">
+                <CheckBox x:Name="StartWithWindows" DockPanel.Dock="Right" Style="{StaticResource Toggle}" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.StartWithWindows}" Style="{StaticResource RowTitle}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <CheckBox x:Name="StartOnLaunch" DockPanel.Dock="Right" Style="{StaticResource Toggle}" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.StartOnLaunch}" Style="{StaticResource RowTitle}" />
+                </StackPanel>
+              </DockPanel>
+              <Border x:Name="UpdatesDivider" Style="{StaticResource Divider}" />
+              <DockPanel x:Name="UpdatesRow" Style="{StaticResource Row}">
+                <CheckBox x:Name="CheckUpdates" DockPanel.Dock="Right" Style="{StaticResource Toggle}" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.Updates}" Style="{StaticResource RowTitle}" />
+                </StackPanel>
+              </DockPanel>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <DockPanel Style="{StaticResource Row}">
+                <ComboBox x:Name="LanguageBox" DockPanel.Dock="Right" Width="260" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.Language}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.LanguageHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <ComboBox x:Name="ThemeBox" DockPanel.Dock="Right" Width="260" />
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.ThemeTitle}" Style="{StaticResource RowTitle}" />
+                </StackPanel>
+              </DockPanel>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}" Padding="20,18">
+            <StackPanel>
+              <TextBlock Text="{x:Static s:Text.About}" Style="{StaticResource RowTitle}" FontWeight="SemiBold" />
+              <TextBlock x:Name="VersionText" Style="{StaticResource RowHint}" />
+              <WrapPanel Margin="0,14,0,0">
+                <Button x:Name="GitHubButton" Style="{StaticResource Outline}" Margin="0,0,8,0" Content="{x:Static s:Text.GitHub}" />
+                <Button x:Name="IssuesButton" Style="{StaticResource Outline}" Margin="0,0,8,0" Content="{x:Static s:Text.Report}" />
+                <Button x:Name="TwitterButton" Style="{StaticResource Outline}" Content="@nosoylostdou" />
+              </WrapPanel>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Grid>
+    </ScrollViewer>
+
+    <Border x:Name="SaveBar" Grid.Row="3" Margin="36,0,24,20" Padding="18,12" CornerRadius="12" Background="{DynamicResource Surface}"
+            BorderBrush="{DynamicResource Line}" BorderThickness="1" HorizontalAlignment="Left" Visibility="Collapsed">
+      <Border.Effect>
+        <DropShadowEffect BlurRadius="24" ShadowDepth="6" Opacity="0.3" />
+      </Border.Effect>
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button x:Name="DiscardButton" Style="{StaticResource Ghost}" Content="{x:Static s:Text.Discard}" Margin="0,0,8,0" />
+          <Button x:Name="SaveButton" Style="{StaticResource Primary}" Content="{x:Static s:Text.Save}" Padding="20,8" />
+        </StackPanel>
+        <TextBlock Text="{x:Static s:Text.Unsaved}" VerticalAlignment="Center" />
+      </DockPanel>
+    </Border>
+  </Grid>
+</UserControl>

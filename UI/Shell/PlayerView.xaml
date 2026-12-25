@@ -16,6 +16,20 @@
         </StackPanel>
       </Button>
       <StackPanel x:Name="Actions" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button x:Name="ShareButton" Style="{StaticResource Primary}" Margin="8,0,0,0">
+          <StackPanel Orientation="Horizontal">
+            <Grid Width="16" Height="16">
+              <TextBlock x:Name="ShareGlyph" Style="{StaticResource Icon}" Text="&#xE72D;" HorizontalAlignment="Center" />
+              <Path x:Name="Spinner" Width="14" Height="14" Stroke="White" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                    Data="M 7,1 A 6,6 0 1 1 1,7" RenderTransformOrigin="0.5,0.5" Visibility="Collapsed">
+                <Path.RenderTransform>
+                  <RotateTransform x:Name="SpinnerAngle" />
+                </Path.RenderTransform>
+              </Path>
+            </Grid>
+            <TextBlock x:Name="ShareText" Margin="8,0,0,0" />
+          </StackPanel>
+        </Button>
         <Button x:Name="EditButton" Style="{StaticResource Outline}" Margin="8,0,0,0">
           <StackPanel Orientation="Horizontal">
             <TextBlock Style="{StaticResource Icon}" Text="&#xE70F;" />
