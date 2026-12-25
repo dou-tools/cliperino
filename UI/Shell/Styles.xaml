@@ -134,11 +134,11 @@
       <Setter.Value>
         <ControlTemplate TargetType="RadioButton">
           <Border x:Name="Box" Background="Transparent" CornerRadius="8" Padding="12,9">
-            <StackPanel Orientation="Horizontal">
+            <DockPanel>
               <TextBlock Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" FontFamily="{DynamicResource IconFont}"
                          FontSize="16" Width="28" VerticalAlignment="Center" />
               <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="False" />
-            </StackPanel>
+            </DockPanel>
           </Border>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -147,6 +147,39 @@
             </Trigger>
             <Trigger Property="IsChecked" Value="True">
               <Setter TargetName="Box" Property="Background" Value="{DynamicResource AccentSoft}" />
+              <Setter Property="Foreground" Value="{DynamicResource Text}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="SideGame" TargetType="RadioButton">
+    <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+    <Setter Property="FontSize" Value="13.5" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Margin" Value="0,0,0,2" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Border x:Name="Box" Background="Transparent" CornerRadius="8" Padding="12,7">
+            <DockPanel>
+              <Ellipse x:Name="Dot" DockPanel.Dock="Left" Width="6" Height="6" Margin="11,0,11,0" Fill="{DynamicResource Faint}" VerticalAlignment="Center" />
+              <TextBlock DockPanel.Dock="Right" Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" FontSize="12.5"
+                         Foreground="{DynamicResource Faint}" Margin="10,0,0,0" VerticalAlignment="Center" />
+              <TextBlock Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+            </DockPanel>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Box" Property="Background" Value="{DynamicResource SurfaceHover}" />
+              <Setter Property="Foreground" Value="{DynamicResource Text}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Box" Property="Background" Value="{DynamicResource SurfaceHover}" />
+              <Setter TargetName="Dot" Property="Fill" Value="{DynamicResource Accent}" />
               <Setter Property="Foreground" Value="{DynamicResource Text}" />
             </Trigger>
           </ControlTemplate.Triggers>

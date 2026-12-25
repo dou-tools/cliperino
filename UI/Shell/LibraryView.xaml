@@ -92,9 +92,7 @@
       </StackPanel>
     </DockPanel>
 
-    <WrapPanel x:Name="Games" Grid.Row="1" Margin="36,20,36,0" />
-
-    <ScrollViewer x:Name="Scroll" Grid.Row="2" Margin="0,10,0,0" VerticalScrollBarVisibility="Auto" Focusable="False">
+    <ScrollViewer x:Name="Scroll" Grid.Row="2" Margin="0,18,0,0" VerticalScrollBarVisibility="Auto" Focusable="False">
       <StackPanel Margin="36,4,18,28">
         <StackPanel x:Name="Groups" />
         <Button x:Name="MoreButton" Style="{StaticResource Outline}" HorizontalAlignment="Center" Margin="0,6,0,0" Padding="18,8" />

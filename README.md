@@ -51,7 +51,7 @@ More answers in the [FAQ on the website](https://cliperino.lostdou.dev/en/#faq).
 <details>
 <summary><b>Cliperino window, tray and Settings</b></summary>
 
-- **Cliperino window:** double-click the tray icon (or choose **Open Cliperino**) to see all your clips with thumbnails, grouped by day and filterable by game. Click one to watch it in the built-in player, and from there share it on Discord, edit it, show it in its folder or send it to the Recycle Bin. Right-clicking a clip also lets you copy the file to paste it anywhere.
+- **Cliperino window:** double-click the tray icon (or choose **Open Cliperino**) to see all your clips with thumbnails, grouped by day. Your games are listed in the left bar, with how many clips each one has, to see only that game. Click one to watch it in the built-in player, and from there share it on Discord, edit it, show it in its folder or send it to the Recycle Bin. Right-clicking a clip also lets you copy the file to paste it anywhere.
 - **Share on Discord:** shrinks the whole clip to the size picked in Settings and copies it, so you only need to press Ctrl+V in the Discord chat. The copy is saved next to the clip as `<clip>_10MB.mp4` and reused the next time. If the clip already fits, it copies it as it is.
 - The tray icon changes color depending on the state: 🔴 recording, ⚪ off, 🟠 detecting or saving.
 - **Ctrl+Alt+F10** saves the last N seconds to `Videos\Cliperino`, in a subfolder per game (`Videos\Cliperino\VALORANT`, `Videos\Cliperino\cs2`…) if the game is open. Each game can have its own name (for example `THE FINALS` instead of `Discovery.exe`), used for the folder, the tray and the notice. Clicking the notification opens the clip in the Cliperino window.

@@ -8,7 +8,6 @@ static class Text
     public static string Settings => T("Ajustes", "Settings");
     public static string Search => T("Buscar clips", "Search clips");
     public static string OpenFolder => T("Abrir carpeta", "Open folder");
-    public static string All => T("Todos", "All");
     public static string NoGame => T("Sin juego", "No game");
     public static string Today => T("Hoy", "Today");
     public static string Yesterday => T("Ayer", "Yesterday");

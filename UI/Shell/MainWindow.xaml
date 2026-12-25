@@ -31,9 +31,17 @@
           </Border>
         </StackPanel>
 
-        <StackPanel>
-          <RadioButton x:Name="ClipsNav" Style="{StaticResource Nav}" Tag="&#xE714;" GroupName="Pages" IsChecked="True" />
-        </StackPanel>
+        <DockPanel>
+          <RadioButton x:Name="ClipsNav" DockPanel.Dock="Top" Style="{StaticResource Nav}" Tag="&#xE714;" GroupName="Pages" IsChecked="True">
+            <DockPanel>
+              <TextBlock x:Name="ClipsCount" DockPanel.Dock="Right" FontSize="12.5" Foreground="{DynamicResource Faint}" VerticalAlignment="Center" />
+              <TextBlock x:Name="ClipsText" />
+            </DockPanel>
+          </RadioButton>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,0,0,12">
+            <StackPanel x:Name="GameList" />
+          </ScrollViewer>
+        </DockPanel>
       </DockPanel>
     </Border>
 

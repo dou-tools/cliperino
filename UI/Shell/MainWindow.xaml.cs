@@ -3,6 +3,7 @@ using System.Windows.Input;
 using System.Windows.Threading;
 using Cliperino.Core;
 using KeyEventArgs = System.Windows.Input.KeyEventArgs;
+using RadioButton = System.Windows.Controls.RadioButton;
 using TextBox = System.Windows.Controls.TextBox;
 
 namespace Cliperino.UI.Shell;
@@ -30,19 +31,20 @@ sealed partial class MainWindow : Window
         this.services = services;
         InitializeComponent();
         ShellHost.Track(this);
-        ClipsNav.Content = Text.Clips;
+        ClipsText.Text = Text.Clips;
         SettingsNav.Content = Text.Settings;
 
         library = new LibraryView(services);
         player = new PlayerView(services);
         library.Open += ShowPlayer;
+        library.GamesChanged += BuildGames;
         player.Back += ShowLibrary;
         player.Deleted += () =>
         {
             ShowLibrary();
             library.Reload();
         };
-        ClipsNav.Checked += (_, _) => ShowLibrary();
+        ClipsNav.Click += (_, _) => ShowGame("");
         SettingsNav.Checked += (_, _) => ShowSettings();
         snackTimer.Tick += (_, _) =>
         {
@@ -81,6 +83,8 @@ sealed partial class MainWindow : Window
             return;
         }
         player.Stop();
+        library.Filter("");
+        MarkGame("");
         settings ??= new SettingsView(services);
         Page.Content = settings;
         settings.SetActive(true);
@@ -106,6 +110,39 @@ sealed partial class MainWindow : Window
         ClipsNav.IsChecked = true;
         player.Load(clip);
         Page.Content = player;
+    }
+
+    void BuildGames()
+    {
+        ClipsCount.Text = library.Total > 0 ? library.Total.ToString() : "";
+        GameList.Children.Clear();
+        foreach (var (name, count) in library.Games)
+        {
+            var item = new RadioButton
+            {
+                Content = name,
+                Tag = count.ToString(),
+                ToolTip = name,
+                GroupName = "Games",
+                Style = (Style)FindResource("SideGame"),
+                IsChecked = ClipsNav.IsChecked == true && name == library.Game,
+            };
+            item.Click += (_, _) => ShowGame(name);
+            GameList.Children.Add(item);
+        }
+    }
+
+    void ShowGame(string game)
+    {
+        ClipsNav.IsChecked = true;
+        library.Filter(game);
+        MarkGame(game);
+        ShowLibrary();
+    }
+
+    void MarkGame(string game)
+    {
+        foreach (var item in GameList.Children.OfType<RadioButton>()) item.IsChecked = game.Length > 0 && (string)item.Content == game;
     }
 
     void ShowLibrary()
