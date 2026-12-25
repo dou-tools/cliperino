@@ -36,7 +36,7 @@
 - **Cualquier GPU, o incluso sin una:** usa el codificador de NVIDIA, AMD o Intel, dedicada o integrada. Si no hay, usa el procesador.
 - **Solo el juego:** graba la ventana del juego o la pantalla entera, y el audio de toda la PC o solo el del juego.
 - **Tu voz, en su propia pista:** con el micrófono activado, los clips traen la mezcla y además el sistema y el micrófono por separado.
-- **Editor incluido:** recortá el clip, sacale tu voz o todo el audio, y cortá en el cuadro exacto.
+- **Editor incluido:** recortá el clip, ajustá el volumen de la PC y de tu voz por separado, y cortá en el cuadro exacto.
 - **Listo para Discord:** con un botón achica el clip a 10 MB (sin Nitro), 50 MB (Nitro Basic) o 500 MB (Nitro) y lo copia para pegarlo en el chat.
 - **Ordenado:** una carpeta por juego y un límite de espacio opcional que manda los clips más viejos a la papelera.
 - **Privado:** sin cuenta, sin publicidad y sin nube. Solo se conecta para buscar actualizaciones y bajar ffmpeg, y verifica todo lo que descarga.
@@ -64,6 +64,8 @@ Más respuestas en las [preguntas frecuentes de la web](https://cliperino.lostdo
   - **Extras:** inicio con Windows, actualizaciones, idioma (español o inglés, por defecto el de Windows), tema (claro, oscuro o el de Windows), versión y enlaces al proyecto. Cuando sale una versión nueva, Cliperino muestra sus novedades antes de actualizar: toma el texto de la release de GitHub y, si tiene secciones `EN:` y `ES:`, muestra la del idioma de la app.
 - La vista previa de la pestaña Captura solo corre mientras esa pestaña está visible. Si cambiás el monitor, el modo o los juegos, muestra cómo va a quedar antes de guardar, sin cortar la grabación.
 
+<img src="web/img/biblioteca.webp" width="760" alt="Ventana de Cliperino con los clips agrupados por día y los juegos a la izquierda">
+
 <img src="web/img/ajustes.webp" width="760" alt="Ventana de ajustes con la vista previa en vivo">
 
 </details>
@@ -81,7 +83,7 @@ Se abre con **Editar** en la ventana de Cliperino, desde el reproductor o con cl
 - **Guardar:** por defecto crea `<clip>_editado.mp4` al lado del original; con **Reemplazar el original** lo sobrescribe.
 - **Requisito:** usa Microsoft Edge WebView2, que ya viene instalado en Windows 10 y 11.
 
-<img src="web/img/editor.webp" width="760" alt="Editor de clips con la línea de tiempo y el tamaño para Discord">
+<img src="web/img/editor.webp" width="760" alt="Editor de clips con la línea de tiempo, el volumen de cada pista y el tamaño para Discord">
 
 </details>
 
@@ -110,7 +112,7 @@ Publicar:
 ```
 dotnet publish
 ```
-Genera `publish\Cliperino.exe`: un único ejecutable de unos 50 MB que incluye el runtime de .NET, así que no hace falta instalar nada. Es lo único que hay que distribuir. La configuración está en `Cliperino.csproj`, en el bloque `Release`.
+Genera `publish\Cliperino.exe`: un único ejecutable de unos 75 MB que incluye el runtime de .NET, así que no hace falta instalar nada. Es lo único que hay que distribuir. La configuración está en `Cliperino.csproj`, en el bloque `Release`.
 
 - **Versión liviana** (unos pocos MB, pero requiere el [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)):
   ```

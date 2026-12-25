@@ -36,7 +36,7 @@
 - **Any GPU, or even none:** uses the NVIDIA, AMD or Intel encoder, dedicated or integrated. If there isn't one, it uses the processor.
 - **Just the game:** records the game window or the whole screen, and the whole PC's audio or just the game's.
 - **Your voice on its own track:** with the microphone on, clips have the mix plus the system and the microphone as separate tracks.
-- **Built-in editor:** trim the clip, remove your voice or all the audio, and cut on the exact frame.
+- **Built-in editor:** trim the clip, set the PC and voice volume separately, and cut on the exact frame.
 - **Ready for Discord:** one button shrinks the clip to 10 MB (no Nitro), 50 MB (Nitro Basic) or 500 MB (Nitro) and copies it to paste in the chat.
 - **Tidy:** one folder per game and an optional space limit that sends the oldest clips to the Recycle Bin.
 - **Private:** no account, no ads, no cloud. It only goes online to check for updates and to download ffmpeg, and it verifies everything it downloads.
@@ -64,6 +64,8 @@ More answers in the [FAQ on the website](https://cliperino.lostdou.dev/en/#faq).
   - **Extras:** start with Windows, updates, language (Spanish or English, defaults to the Windows language), theme (light, dark or the Windows one), version and links to the project. When a new version is out, Cliperino shows what's new before updating: it takes the text of the GitHub release and, if it has `EN:` and `ES:` sections, shows the one in the app's language.
 - The preview in the Capture tab only runs while that tab is visible. If you change the monitor, the mode or the games, it shows how it will look before you save, without stopping the recording.
 
+<img src="web/img/en/library.webp" width="760" alt="Cliperino window with clips grouped by day and games on the left">
+
 <img src="web/img/en/settings.webp" width="760" alt="Settings window with the live preview">
 
 </details>
@@ -81,7 +83,7 @@ Opens with **Edit** in the Cliperino window, from the player or by right-clickin
 - **Save:** by default creates `<clip>_edited.mp4` next to the original; with **Replace the original** it overwrites it.
 - **Requirement:** uses Microsoft Edge WebView2, which already comes installed on Windows 10 and 11.
 
-<img src="web/img/en/editor.webp" width="760" alt="Clip editor with the timeline and the Discord size option">
+<img src="web/img/en/editor.webp" width="760" alt="Clip editor with the timeline, the volume of each track and the Discord size option">
 
 </details>
 
@@ -110,7 +112,7 @@ Publish it:
 ```
 dotnet publish
 ```
-Produces `publish\Cliperino.exe`: a single executable of about 50 MB that includes the .NET runtime, so nothing else needs to be installed. It's the only file you need to distribute. The settings live in `Cliperino.csproj`, in the `Release` block.
+Produces `publish\Cliperino.exe`: a single executable of about 75 MB that includes the .NET runtime, so nothing else needs to be installed. It's the only file you need to distribute. The settings live in `Cliperino.csproj`, in the `Release` block.
 
 - **Lightweight version** (a few MB, but requires the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)):
   ```

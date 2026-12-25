@@ -48,14 +48,16 @@
       "downloadUrl": "https://apps.microsoft.com/detail/9nvjqgs55ljl",
       "image": "https://cliperino.lostdou.dev/img/social.jpg",
       "screenshot": [
+        "https://cliperino.lostdou.dev/img/biblioteca.webp",
         "https://cliperino.lostdou.dev/img/editor.webp",
         "https://cliperino.lostdou.dev/img/ajustes.webp"
       ],
       "featureList": [
         "Repetición instantánea: guarda los últimos segundos o minutos con un atajo",
         "Funciona con placas NVIDIA, AMD o Intel, o con el procesador",
-        "Editor para recortar clips",
-        "Compresión para Discord: hasta 10 MB o 50 MB",
+        "Ventana con todos tus clips, ordenados por día y por juego",
+        "Editor para recortar clips y ajustar el volumen de la PC y del micrófono",
+        "Compartir en Discord: achica el clip a 10, 50 o 500 MB y lo copia para pegarlo en el chat",
         "Micrófono en una pista de audio aparte",
         "Una carpeta por juego",
         "Límite de espacio que manda los clips viejos a la papelera"
@@ -269,11 +271,23 @@
     </ul></div>
   </section>
 
+  <section class="scene find">
+    <div class="scene-text reveal">
+      <span class="eyebrow">02 · <span data-en="Library">Biblioteca</span></span>
+      <h2 class="display" data-en="Watch it">Miralo</h2>
+      <p data-en="Open Cliperino and all your clips are there, with thumbnails and sorted by day. Your games are on the left: pick one to see only its clips. Click a clip to watch it, and from there share it, edit it or delete it.">Abrí Cliperino y tenés todos tus clips, con miniatura y ordenados por día. Tus juegos están a la izquierda: elegís uno y ves solo sus clips. Con un clic lo mirás, y desde ahí lo compartís, lo editás o lo borrás.</p>
+    </div>
+    <div class="tilt" data-scroll>
+      <img src="img/biblioteca.webp" alt="Ventana de Cliperino con los clips ordenados por día y los juegos a la izquierda" width="1226" height="793" loading="lazy"
+        data-en-src="img/en/library.webp" data-en-alt="Cliperino window with clips sorted by day and games on the left">
+    </div>
+  </section>
+
   <section class="scene wide edit">
     <div class="scene-text reveal">
-      <span class="eyebrow">02 · <span data-en="Editor">Editor</span></span>
+      <span class="eyebrow">03 · <span data-en="Editor">Editor</span></span>
       <h2 class="display" data-en="Trim it">Recortalo</h2>
-      <p data-en="Click the notice and the editor opens: mark the start and the end, drop your voice or all the audio, and if it's going to Discord, pick the size.">Hacé clic en el aviso y se abre el editor: marcás el inicio y el fin, sacás tu voz o todo el audio, y si lo vas a mandar por Discord, elegís el tamaño.</p>
+      <p data-en="Hit Edit and mark the start and the end. Turn the PC and your voice up or down separately, hearing the mix as it plays, and if it's going to Discord, pick the size.">Tocás Editar y marcás el inicio y el fin. Subís o bajás la PC y tu voz por separado, escuchando la mezcla mientras se reproduce, y si lo vas a mandar por Discord, elegís el tamaño.</p>
     </div>
     <div class="layers" data-scroll data-tracks aria-hidden="true">
       <div class="layer layer-size">
@@ -286,11 +300,11 @@
         </div>
       </div>
       <div class="layer layer-audio">
-        <span class="layer-label">02 · Audio <i data-en="3 tracks">3 pistas</i></span>
+        <span class="layer-label">02 · <span data-en="Volume">Volumen</span> <i data-en="per track">por pista</i></span>
         <div class="audio-panel">
-          <div class="track"><span data-en="System and microphone">Sistema y micrófono</span><div class="wave" data-wave="mix"></div></div>
-          <div class="track"><span data-en="System">Sistema</span><div class="wave" data-wave="system"></div></div>
-          <div class="track"><span data-en="Microphone">Micrófono</span><div class="wave" data-wave="microphone"></div></div>
+          <div class="track"><span data-en="Mix">Mezcla</span><div class="wave" data-wave="mix"></div></div>
+          <div class="track"><span>PC · 100 %</span><div class="wave" data-wave="system"></div></div>
+          <div class="track"><span data-en="Microphone · 60 %">Micrófono · 60 %</span><div class="wave" data-wave="microphone"></div></div>
         </div>
       </div>
       <div class="layer layer-trim">
@@ -312,9 +326,9 @@
       <span class="floater" style="--x:68%;--y:90%;--w:160px;--depth:0.35;--c:3;--r:1"></span>
     </div>
     <div class="share-head reveal">
-      <span class="eyebrow">03 · Discord</span>
+      <span class="eyebrow">04 · Discord</span>
       <h2 class="display" data-en="Send it">Mandalo</h2>
-      <p data-en="Pick <strong>Up to 10 MB</strong> and Cliperino adjusts the quality so it fits on Discord without Nitro. With long clips it lowers the resolution or frame rate a little, so it still looks good.">Elegí <strong>Hasta 10 MB</strong> y Cliperino ajusta la calidad para que entre en Discord sin Nitro. Con clips largos baja un poco la resolución o los cuadros por segundo, así se sigue viendo bien.</p>
+      <p data-en="Hit <strong>Share on Discord</strong> and Cliperino shrinks the clip to fit and copies it: you just paste it in the chat with <kbd>Ctrl</kbd> + <kbd>V</kbd>. Want to send just a part? Trim it in the editor and pick <strong>Up to 10 MB</strong>. With long clips it lowers the resolution or frame rate a little, so it still looks good.">Tocá <strong>Compartir en Discord</strong> y Cliperino achica el clip para que entre y lo copia: solo lo pegás en el chat con <kbd>Ctrl</kbd> + <kbd>V</kbd>. ¿Querés mandar solo una parte? Recortala en el editor y elegí <strong>Hasta 10 MB</strong>. Con clips largos baja un poco la resolución o los cuadros por segundo, así se sigue viendo bien.</p>
     </div>
     <div class="share-card">
       <video src="img/discord.mp4" poster="img/discord.jpg" width="1280" height="720" muted loop playsinline preload="none" data-play-visible></video>
@@ -322,18 +336,19 @@
     <div class="share-chips">
       <span data-en="10 MB · no Nitro">10 MB · sin Nitro</span>
       <span>50 MB · Nitro Basic</span>
+      <span>500 MB · Nitro</span>
     </div>
   </section>
 
   <section class="scene wide tune">
     <div class="scene-text reveal">
-      <span class="eyebrow">04 · <span data-en="Settings">Ajustes</span></span>
+      <span class="eyebrow">05 · <span data-en="Settings">Ajustes</span></span>
       <h2 class="display" data-en="Your way">A tu gusto</h2>
-      <p data-en="Choose between just the game window or the whole screen, which audio and which shortcut. The live preview shows how it'll look before you save anything. And it comes in light and dark mode: it follows Windows or you pick.">Elegí si se graba solo la ventana del juego o la pantalla entera, con qué audio y con qué atajo. La vista previa en vivo te muestra cómo va a quedar antes de guardar nada. Y viene en modo claro y oscuro: sigue a tu Windows o elegís vos.</p>
+      <p data-en="Choose between just the game window or the whole screen, which audio, how loud and which shortcut. The live preview shows how it'll look before you save anything. And it comes in light and dark mode: it follows Windows or you pick.">Elegí si se graba solo la ventana del juego o la pantalla entera, con qué audio, a qué volumen y con qué atajo. La vista previa en vivo te muestra cómo va a quedar antes de guardar nada. Y viene en modo claro y oscuro: sigue a tu Windows o elegís vos.</p>
     </div>
     <div class="tilt" data-scroll>
-      <img src="img/ajustes.webp" alt="Ventana de ajustes de Cliperino con la vista previa en vivo del juego" width="1028" height="519" loading="lazy"
-        data-en-src="img/en/settings.webp" data-en-alt="Cliperino settings window with a live preview of the game" data-en-width="989">
+      <img src="img/ajustes.webp" alt="Ajustes de Cliperino con la vista previa en vivo del juego" width="1226" height="793" loading="lazy"
+        data-en-src="img/en/settings.webp" data-en-alt="Cliperino settings with a live preview of the game">
     </div>
   </section>
 
@@ -389,7 +404,7 @@
       <li data-en="Install it from the <a href=&quot;https://apps.microsoft.com/detail/9nvjqgs55ljl?mode=direct&quot;>Microsoft Store</a>. If you'd rather use the GitHub installer, the first time it offers to download ffmpeg (about 100 MB), which is what it uses to record.">Instalalo desde la <a href="https://apps.microsoft.com/detail/9nvjqgs55ljl?mode=direct">Microsoft Store</a>. Si preferís el instalador de GitHub, la primera vez te ofrece bajar ffmpeg (unos 100 MB), que es lo que usa para grabar.</li>
       <li data-en="Open your game. Cliperino sits in the system tray, next to the clock, recording.">Abrí tu juego. Cliperino queda en la bandeja del sistema, al lado del reloj, grabando.</li>
       <li data-en="When something worth keeping happens, press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F10</kbd>. The clip is saved to <code>Videos\Cliperino</code>.">Cuando pase algo que valga la pena, apretá <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F10</kbd>. El clip queda en <code>Videos\Cliperino</code>.</li>
-      <li data-en="Click the &quot;Clip saved&quot; notification to trim it or get it ready for Discord. The shortcut and the length can be changed in Settings.">Hacé clic en el aviso de "Clip guardado" para recortarlo o dejarlo listo para Discord. El atajo y la duración se cambian desde los Ajustes.</li>
+      <li data-en="Click the &quot;Clip saved&quot; notification and it opens in Cliperino, ready to share on Discord or trim. The shortcut and the length can be changed in Settings.">Hacé clic en el aviso de "Clip guardado" y se abre en Cliperino, listo para compartir en Discord o recortar. El atajo y la duración se cambian desde los Ajustes.</li>
     </ol>
   </section>
 
