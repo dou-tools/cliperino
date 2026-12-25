@@ -27,6 +27,9 @@
   button:disabled { opacity: .5; cursor: default; }
   label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
   label.disabled { color: var(--muted); cursor: default; }
+  .mixer { display: flex; align-items: center; gap: 16px; }
+  input[type=range] { width: 110px; accent-color: var(--accent); cursor: pointer; }
+  .volume { width: 3.2em; color: var(--muted); font-variant-numeric: tabular-nums; }
   .times { color: var(--muted); font-variant-numeric: tabular-nums; }
   .hint { color: var(--muted); font-size: 12px; }
   #status { min-height: 1.3em; }
@@ -49,7 +52,10 @@
     <span class="times" id="times"></span>
   </div>
   <div class="row">
-    <label id="removeMicLabel" title="Saca tu voz y deja el resto del sonido" hidden><input type="checkbox" id="removeMic"> <span id="removeMicText">Quitar micrófono</span></label>
+    <span class="mixer" id="mixer" title="Volumen de cada pista en el clip que guardás. En 0 % se quita." hidden>
+      <label><span id="systemText">PC</span> <input type="range" id="systemVolume" min="0" max="200" step="5" value="100"> <span class="volume" id="systemValue">100 %</span></label>
+      <label><span id="micText">Micrófono</span> <input type="range" id="micVolume" min="0" max="200" step="5" value="100"> <span class="volume" id="micValue">100 %</span></label>
+    </span>
     <label id="removeAudioLabel"><input type="checkbox" id="removeAudio"> <span id="removeAudioText">Quitar audio</span></label>
     <label id="exactLabel" title="Corta justo en el cuadro elegido, pero tarda un poco más. Sin esto es instantáneo, aunque puede empezar hasta 1 s antes."><input type="checkbox" id="exact" checked> <span id="exactText">Corte exacto</span></label>
     <label><input type="checkbox" id="replace"> <span id="replaceText">Reemplazar el original</span></label>
@@ -80,8 +86,8 @@
     markStart: { text: "Start here", title: "Key I" },
     markEnd: { text: "End here", title: "Key O" },
     playRange: { text: "Play trim", title: "Key P" },
-    removeMicLabel: { title: "Takes your voice out and keeps the rest of the sound" },
-    removeMicText: { text: "Remove microphone" },
+    mixer: { title: "Volume of each track in the clip you save. At 0 % it's removed." },
+    micText: { text: "Microphone" },
     removeAudioText: { text: "Remove audio" },
     exactLabel: { title: "Cuts right on the chosen frame, but takes a bit longer. Without it the cut is instant, but it can start up to 1 s earlier." },
     exactText: { text: "Exact cut" },
@@ -109,6 +115,7 @@
   let start = 0;
   let end = 0;
   let stopAtEnd = false;
+  let mixer = null;
 
   const clamp = (value, low, high) => Math.min(Math.max(value, low), high);
   const percent = seconds => duration ? (seconds / duration) * 100 : 0;
@@ -132,6 +139,7 @@
       stopAtEnd = false;
     }
     render();
+    syncMixer(false);
     requestAnimationFrame(tick);
   }
 
@@ -205,17 +213,72 @@
     previewAudio();
   });
 
+  function teardownMixer() {
+    if (!mixer) return;
+    for (const { element } of mixer.sources) {
+      element.pause();
+      element.removeAttribute("src");
+      element.load();
+    }
+    mixer.context.close();
+    mixer = null;
+  }
+
+  function setupMixer(tracks) {
+    teardownMixer();
+    if (!tracks || !video.audioTracks) return;
+    const context = new AudioContext();
+    const source = (url, input) => {
+      const element = new Audio();
+      element.preload = "auto";
+      element.src = url;
+      const gain = context.createGain();
+      context.createMediaElementSource(element).connect(gain).connect(context.destination);
+      return { element, gain, input };
+    };
+    mixer = { context, sources: [source(tracks.system, $("systemVolume")), source(tracks.microphone, $("micVolume"))] };
+    syncMixer(true);
+  }
+
+  function syncMixer(force) {
+    if (!mixer) return;
+    for (const { element } of mixer.sources) {
+      if (element.seeking) continue;
+      if (force || Math.abs(element.currentTime - video.currentTime) > 0.08) element.currentTime = video.currentTime;
+      element.playbackRate = video.playbackRate;
+      if (video.paused || video.seeking) {
+        if (!element.paused) element.pause();
+      } else if (element.paused) {
+        element.play().catch(() => {});
+      }
+    }
+  }
+
   function previewAudio() {
-    video.muted = $("removeAudio").checked;
-    $("removeMic").disabled = $("removeAudio").checked;
+    const removed = $("removeAudio").checked;
+    for (const id of ["systemVolume", "micVolume"]) $(id).disabled = removed;
+    $("systemValue").textContent = $("systemVolume").value + " %";
+    $("micValue").textContent = $("micVolume").value + " %";
+    if (!mixer) {
+      video.muted = removed;
+      return;
+    }
     const tracks = video.audioTracks;
-    if (!tracks || tracks.length < 3) return;
-    const wanted = $("removeMic").checked ? 1 : 0;
-    for (let i = 0; i < tracks.length; i++) tracks[i].enabled = i === wanted;
+    for (let i = 0; i < tracks.length; i++) tracks[i].enabled = false;
+    const master = removed || video.muted ? 0 : video.volume;
+    for (const { gain, input } of mixer.sources) gain.gain.value = master * input.value / 100;
   }
 
   $("removeAudio").onchange = previewAudio;
-  $("removeMic").onchange = previewAudio;
+  $("systemVolume").oninput = previewAudio;
+  $("micVolume").oninput = previewAudio;
+  video.addEventListener("volumechange", previewAudio);
+  video.addEventListener("play", () => {
+    mixer?.context.resume();
+    syncMixer(true);
+  });
+  video.addEventListener("pause", () => syncMixer(true));
+  video.addEventListener("seeked", () => syncMixer(true));
 
   $("size").onchange = () => {
     const compress = $("size").value !== "";
@@ -233,13 +296,15 @@
     $("save").disabled = busy;
   }
 
-  function setAudioAvailable(hasAudio, separateMicrophone) {
+  function setAudioAvailable(hasAudio, separateMicrophone, tracks) {
     $("removeAudio").disabled = !hasAudio;
     $("removeAudio").checked = !hasAudio;
     $("removeAudioLabel").className = hasAudio ? "" : "disabled";
     $("removeAudioLabel").title = hasAudio ? "" : t("Este clip no tiene audio", "This clip has no audio");
-    $("removeMicLabel").hidden = !separateMicrophone;
-    $("removeMic").checked = false;
+    $("mixer").hidden = !separateMicrophone;
+    $("systemVolume").value = 100;
+    $("micVolume").value = 100;
+    setupMixer(separateMicrophone ? tracks : null);
     previewAudio();
   }
 
@@ -250,6 +315,7 @@
 
   function release() {
     video.pause();
+    for (const { element } of mixer?.sources ?? []) element.pause();
     video.removeAttribute("src");
     video.load();
   }
@@ -266,7 +332,8 @@
       start,
       end,
       removeAudio: $("removeAudio").checked,
-      removeMicrophone: $("removeMic").checked,
+      systemVolume: $("mixer").hidden ? 100 : Number($("systemVolume").value),
+      microphoneVolume: $("mixer").hidden ? 100 : Number($("micVolume").value),
       exact: $("exact").checked,
       replace,
       maxMegabytes
@@ -279,13 +346,13 @@
     const message = event.data;
     if (message.type === "load") {
       if (message.fps > 0) frame = 1 / message.fps;
-      setAudioAvailable(message.hasAudio, message.separateMicrophone);
+      setAudioAvailable(message.hasAudio, message.separateMicrophone, message.tracks);
       load(message.url);
       return;
     }
     setBusy(false);
     setStatus(message.text, message.type === "error");
-    if (message.hasAudio !== undefined && message.hasAudio !== null) setAudioAvailable(message.hasAudio, message.separateMicrophone);
+    if (message.hasAudio !== undefined && message.hasAudio !== null) setAudioAvailable(message.hasAudio, message.separateMicrophone, message.tracks);
     if (message.reload) load(message.url);
   });
 

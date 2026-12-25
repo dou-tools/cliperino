@@ -6,7 +6,7 @@ using Cliperino.Ffmpeg;
 
 namespace Cliperino.Capture;
 
-public sealed record ClipEdit(double Start, double End, bool RemoveAudio, bool RemoveMicrophone, bool Exact, bool Replace, int? MaxMegabytes);
+public sealed record ClipEdit(double Start, double End, bool RemoveAudio, int SystemVolume, int MicrophoneVolume, bool Exact, bool Replace, int? MaxMegabytes);
 
 public sealed record ClipInfo(int AudioTracks, VideoCodec Codec, double Fps, Size Size, double Duration)
 {
@@ -67,7 +67,7 @@ public static class ClipEditor
         if (VideoKbps(limit, info.Duration, info.HasAudio ? CompressedAudioKbps : 0) < MinimumVideoKbps)
             throw new InvalidOperationException(T($"El clip es muy largo para {megabytes} MB. Recortalo con Editar y compartí ese recorte.", $"The clip is too long for {megabytes} MB. Trim it with Edit and share that instead."));
 
-        var edit = new ClipEdit(0, info.Duration, false, false, false, false, megabytes);
+        var edit = new ClipEdit(0, info.Duration, false, 100, 100, false, false, megabytes);
         return await ExportAsync(ffmpeg, input, edit, info, "", sizedEncoderArgs);
     }
 
@@ -93,9 +93,8 @@ public static class ClipEditor
         else
         {
             var video = edit.Exact ? exactEncoderArgs : "-c:v copy";
-            var tracks = edit.RemoveMicrophone && info.SeparateMicrophone ? "-map 0:a:1 -disposition:a:0 default" : "-map 0:a?";
-            var audio = edit.RemoveAudio ? "-an" : edit.Exact ? "-c:a aac -b:a 192k" : "-c:a copy";
-            await RunAsync(ffmpeg, $"{head} {tracks} {video} {ClipSaver.Mp4Tag(info.Codec)}{audio} {tail}", target);
+            var audio = AudioArgs(edit, info, edit.Exact ? "-c:a aac -b:a 192k" : "-c:a copy", false);
+            await RunAsync(ffmpeg, $"{head} {audio} {video} {ClipSaver.Mp4Tag(info.Codec)}{tail}", target);
         }
         if (!edit.Replace) return target;
 
@@ -115,8 +114,8 @@ public static class ClipEditor
         ClipEdit edit, ClipInfo info, double duration, int megabytes, Func<int, string> sizedEncoderArgs)
     {
         long limit = megabytes * BytesPerMegabyte;
-        int audioKbps = edit.RemoveAudio || !info.HasAudio ? 0 : CompressedAudioKbps;
-        var audio = audioKbps == 0 ? "-an" : $"-map 0:a:{(edit.RemoveMicrophone && info.SeparateMicrophone ? 1 : 0)} -c:a aac -b:a {audioKbps}k -ac 2";
+        var audio = AudioArgs(edit, info, $"-c:a aac -b:a {CompressedAudioKbps}k -ac 2", true);
+        int audioKbps = audio == "-an" ? 0 : CompressedAudioKbps;
         int videoKbps = VideoKbps(limit, duration, audioKbps);
         var (fps, height) = Fit(info, videoKbps);
         var filters = new List<string>();
@@ -143,6 +142,30 @@ public static class ClipEditor
             }
             videoKbps = (int)(videoKbps * limit * SizeMargin / size);
         }
+    }
+
+    static string AudioArgs(ClipEdit edit, ClipInfo info, string codec, bool mixOnly)
+    {
+        if (edit.RemoveAudio || !info.HasAudio) return "-an";
+        if (!info.SeparateMicrophone) return mixOnly ? $"-map 0:a:0 {codec}" : $"-map 0:a? {codec}";
+
+        var sources = new[] { (Track: 1, Volume: edit.SystemVolume), (Track: 2, Volume: edit.MicrophoneVolume) }.Where(s => s.Volume > 0).ToList();
+        if (sources.Count == 0) return "-an";
+        if (sources.All(s => s.Volume == 100))
+        {
+            if (sources.Count == 2) return mixOnly ? $"-map 0:a:0 {codec}" : $"-map 0:a? {codec}";
+            return $"-map 0:a:{sources[0].Track} -disposition:a:0 default {codec}";
+        }
+
+        var encode = codec == "-c:a copy" ? "-c:a aac -b:a 192k" : codec;
+        if (sources.Count == 1)
+            return $"-filter_complex \"[0:a:{sources[0].Track}]{ClipSaver.Volume(sources[0].Volume)}[a]\" -map \"[a]\" -disposition:a:0 default {encode}";
+
+        var mix = $"[0:a:1]{ClipSaver.Volume(edit.SystemVolume)}[s];[0:a:2]{ClipSaver.Volume(edit.MicrophoneVolume)}[m];[s][m]amix=inputs=2:duration=longest:normalize=0[a]";
+        if (mixOnly) return $"-filter_complex \"{mix}\" -map \"[a]\" {encode}";
+        var title = T("Sistema y micrófono", "System and microphone");
+        return $"-filter_complex \"{mix}\" -map \"[a]\" -map 0:a:1 -map 0:a:2 -metadata:s:a:0 title=\"{title}\" -metadata:s:a:0 handler_name=\"{title}\" " +
+            $"-disposition:a:0 default -disposition:a:1 0 -disposition:a:2 0 {encode}";
     }
 
     static string SizedName(string input, int megabytes) => $"{Path.GetFileNameWithoutExtension(input)}_{megabytes}MB.mp4";

@@ -160,6 +160,31 @@
               </DockPanel>
             </StackPanel>
           </Border>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <DockPanel Style="{StaticResource Row}">
+                <StackPanel DockPanel.Dock="Right" Style="{StaticResource RowControls}">
+                  <Slider x:Name="PcVolume" Style="{StaticResource Seek}" Width="220" Minimum="0" Maximum="200" TickFrequency="5" IsSnapToTickEnabled="True" />
+                  <TextBlock x:Name="PcVolumeText" Width="48" Margin="12,0,0,0" TextAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource Muted}" />
+                </StackPanel>
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.PcVolume}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.PcVolumeHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+              <Border Style="{StaticResource Divider}" />
+              <DockPanel Style="{StaticResource Row}">
+                <StackPanel DockPanel.Dock="Right" Style="{StaticResource RowControls}">
+                  <Slider x:Name="MicVolume" Style="{StaticResource Seek}" Width="220" Minimum="0" Maximum="200" TickFrequency="5" IsSnapToTickEnabled="True" />
+                  <TextBlock x:Name="MicVolumeText" Width="48" Margin="12,0,0,0" TextAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource Muted}" />
+                </StackPanel>
+                <StackPanel Style="{StaticResource RowText}">
+                  <TextBlock Text="{x:Static s:Text.MicVolume}" Style="{StaticResource RowTitle}" />
+                  <TextBlock Text="{x:Static s:Text.MicVolumeHint}" Style="{StaticResource RowHint}" />
+                </StackPanel>
+              </DockPanel>
+            </StackPanel>
+          </Border>
         </StackPanel>
 
         <StackPanel x:Name="ClipsPage" Visibility="Collapsed">

@@ -58,7 +58,7 @@ Más respuestas en las [preguntas frecuentes de la web](https://cliperino.lostdo
 - Desde el menú de la bandeja se abre Cliperino, se activa o desactiva la repetición, se guarda un clip y se buscan actualizaciones.
 - **Ajustes** es una página de la ventana de Cliperino. Cuando cambiás algo, aparece una barra para guardar o descartar los cambios. Tiene cinco pestañas:
   - **Captura:** vista previa en vivo de lo que se graba, duración, modo, juegos (con su nombre), monitor y FPS.
-  - **Audio:** el sonido de la PC (todo o solo el del juego), el micrófono y el desfase de audio.
+  - **Audio:** el sonido de la PC (todo o solo el del juego), el micrófono, el desfase de audio y el volumen de la PC y del micrófono en el clip (de 0 % a 200 %). El volumen se aplica también a las pistas separadas, así que 100 % en el editor siempre es como se grabó.
   - **Clips:** atajo, aviso, tamaño para Discord, carpeta, si cada juego va en su carpeta y un límite de espacio opcional: al pasarlo, los clips más viejos van a la papelera. Solo cuenta los archivos que nombró Cliperino (`Cliperino_*.mp4`), así que un clip que renombres nunca se borra.
   - **Avanzado:** codificador, formato (H.264 o HEVC) y calidad. La calidad puede ser Baja, Equilibrada o Alta, y el bitrate se calcula solo según el monitor, los FPS y el formato; con Personalizada se pone a mano. Si la placa no puede grabar en HEVC, Cliperino usa H.264 y avisa.
   - **Extras:** inicio con Windows, actualizaciones, idioma (español o inglés, por defecto el de Windows), tema (claro, oscuro o el de Windows), versión y enlaces al proyecto. Cuando sale una versión nueva, Cliperino muestra sus novedades antes de actualizar: toma el texto de la release de GitHub y, si tiene secciones `EN:` y `ES:`, muestra la del idioma de la app.
@@ -74,7 +74,7 @@ Más respuestas en las [preguntas frecuentes de la web](https://cliperino.lostdo
 Se abre con **Editar** en la ventana de Cliperino, desde el reproductor o con clic derecho sobre un clip.
 
 - **Recortar:** con las manijas de la línea de tiempo o con **Inicio aquí / Fin aquí** (teclas **I** / **O**). **P** reproduce solo el tramo elegido y las flechas avanzan cuadro por cuadro (**Shift** + flecha avanza 1 s).
-- **Quitar micrófono:** deja el resto del sonido y saca tu voz. Solo aparece en los clips guardados con el micrófono activado.
+- **Volumen de PC y Micrófono:** define cuánto suena cada pista en el clip que guardás, de 0 % a 200 %, y la mezcla se escucha en vivo mientras lo reproducís. En 0 % esa pista se quita, por ejemplo para sacar tu voz. Solo aparece en los clips guardados con el micrófono activado.
 - **Quitar audio:** deja el clip sin pista de audio.
 - **Corte exacto:** recodifica el video con la GPU (o x264) para cortar en el cuadro elegido. Sin esta opción el corte es instantáneo pero cae en el keyframe anterior, hasta 1 s antes.
 - **Tamaño:** comprime el recorte para que entre en 10 MB (Discord) o 50 MB (Discord Nitro Basic). Usa H.264 y baja la resolución y los FPS solo si hace falta, y lo guarda como `<clip>_10MB.mp4`.

@@ -58,7 +58,7 @@ More answers in the [FAQ on the website](https://cliperino.lostdou.dev/en/#faq).
 - From the tray menu you can open Cliperino, turn instant replay on or off, save a clip and check for updates.
 - **Settings** is a page of the Cliperino window. When you change something, a bar shows up to save or discard the changes. It has five tabs:
   - **Capture:** live preview of what's being recorded, duration, mode, games (with their names), monitor and FPS.
-  - **Audio:** the PC sound (everything or just the game), the microphone and the audio offset.
+  - **Audio:** the PC sound (everything or just the game), the microphone, the audio offset and the volume of the PC and the microphone in the clip (0 % to 200 %). The volume also applies to the separate tracks, so 100 % in the editor is always how it was recorded.
   - **Clips:** shortcut, notice, Discord size, folder, whether each game gets its own folder and an optional space limit: above it, the oldest clips go to the Recycle Bin. It only counts the files Cliperino named (`Cliperino_*.mp4`), so a clip you rename is never removed.
   - **Advanced:** encoder, format (H.264 or HEVC) and quality. Quality can be Low, Balanced or High, and the bitrate is worked out from the monitor, FPS and format; with Custom you set it yourself. If the graphics card can't record HEVC, Cliperino uses H.264 and lets you know.
   - **Extras:** start with Windows, updates, language (Spanish or English, defaults to the Windows language), theme (light, dark or the Windows one), version and links to the project. When a new version is out, Cliperino shows what's new before updating: it takes the text of the GitHub release and, if it has `EN:` and `ES:` sections, shows the one in the app's language.
@@ -74,7 +74,7 @@ More answers in the [FAQ on the website](https://cliperino.lostdou.dev/en/#faq).
 Opens with **Edit** in the Cliperino window, from the player or by right-clicking a clip.
 
 - **Trim:** with the timeline handles or with **Start here / End here** (keys **I** / **O**). **P** plays only the selected range and the arrow keys step frame by frame (**Shift** + arrow jumps 1 s).
-- **Remove microphone:** keeps the rest of the sound and takes your voice out. Only shows up on clips saved with the microphone on.
+- **PC and Microphone volume:** sets how loud each track sounds in the clip you save, from 0 % to 200 %, and you hear the mix live while you play it. At 0 % that track is removed, for example to take your voice out. Only shows up on clips saved with the microphone on.
 - **Remove audio:** leaves the clip without an audio track.
 - **Exact cut:** re-encodes the video with the GPU (or x264) to cut on the chosen frame. Without this option the cut is instant but lands on the previous keyframe, up to 1 s earlier.
 - **Size:** compresses the trim to fit in 10 MB (Discord) or 50 MB (Discord Nitro Basic). It uses H.264 and lowers the resolution and FPS only when needed, and saves it as `<clip>_10MB.mp4`.

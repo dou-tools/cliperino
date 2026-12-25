@@ -1,4 +1,5 @@
 using static Cliperino.Core.Lang;
+using System.Globalization;
 using System.Text;
 using NAudio.Wave;
 using Cliperino.Audio;
@@ -46,24 +47,28 @@ public static class ClipSaver
         var output = UniquePath(Path.Combine(settings.OutputFolder, $"Cliperino_{stamp}.mp4"));
 
         var wavs = new List<string>();
+        var volumes = new List<int>();
         try
         {
-            foreach (var ring in new[] { systemAudio, micAudio })
+            foreach (var (ring, volume) in new[] { (systemAudio, settings.SystemVolume), (micAudio, settings.MicrophoneVolume) })
             {
                 if (ring == null) continue;
                 var wav = Path.Combine(AppPaths.Temp, $"{stamp}_{wavs.Count}.wav");
                 var pcm = ring.Extract(startUtc, finishUtc);
                 using (var writer = new WaveFileWriter(wav, ring.Format)) writer.Write(pcm, 0, pcm.Length);
                 wavs.Add(wav);
+                volumes.Add(volume);
             }
 
             var args = new StringBuilder("-hide_banner -loglevel error -y -f mpegts -i pipe:0 ");
             foreach (var wav in wavs) args.Append($"-i \"{wav}\" ");
             args.Append($"-map 0:v -c:v copy {Mp4Tag(codec)}");
-            if (wavs.Count == 1) args.Append("-map 1:a ");
+            if (wavs.Count == 1) args.Append(volumes[0] == 100 ? "-map 1:a " : $"-map 1:a -af {Volume(volumes[0])} ");
             if (wavs.Count == 2)
             {
-                args.Append("-filter_complex \"[1:a][2:a]amix=inputs=2:duration=longest:normalize=0[a]\" -map \"[a]\" -map 1:a -map 2:a ");
+                args.Append(volumes.All(v => v == 100)
+                    ? "-filter_complex \"[1:a][2:a]amix=inputs=2:duration=longest:normalize=0[a]\" -map \"[a]\" -map 1:a -map 2:a "
+                    : $"-filter_complex \"[1:a]{Volume(volumes[0])},asplit[s0][s1];[2:a]{Volume(volumes[1])},asplit[m0][m1];[s0][m0]amix=inputs=2:duration=longest:normalize=0[a]\" -map \"[a]\" -map \"[s1]\" -map \"[m1]\" ");
                 string[] names = [T("Sistema y micrófono", "System and microphone"), T("Sistema", "System"), T("Micrófono", "Microphone")];
                 for (int i = 0; i < names.Length; i++)
                     args.Append($"-metadata:s:a:{i} title=\"{names[i]}\" -metadata:s:a:{i} handler_name=\"{names[i]}\" -disposition:a:{i} {(i == 0 ? "default" : "0")} ");
@@ -104,6 +109,8 @@ public static class ClipSaver
             }
         }
     }
+
+    internal static string Volume(int percent) => $"volume={(percent / 100.0).ToString("0.##", CultureInfo.InvariantCulture)}";
 
     internal static string Mp4Tag(VideoCodec codec) => codec == VideoCodec.Hevc ? "-tag:v hvc1 " : "";
 

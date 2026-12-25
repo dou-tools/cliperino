@@ -74,6 +74,10 @@ static class Text
     public static string MicHint => T("Tu voz queda también en una pista aparte, para editarla o sacarla después.", "Your voice also goes on its own track, so you can edit or remove it later.");
     public static string MicDefault => T("Predeterminado de Windows", "Windows default");
     public static string Offset => T("Desfase de audio (ms)", "Audio offset (ms)");
+    public static string PcVolume => T("Volumen de la PC", "PC volume");
+    public static string PcVolumeHint => T("Cuánto se escucha el juego o la PC en el clip.", "How loud the game or the PC sounds in the clip.");
+    public static string MicVolume => T("Volumen del micrófono", "Microphone volume");
+    public static string MicVolumeHint => T("Subilo si tu voz queda baja frente al juego.", "Raise it if your voice is quiet next to the game.");
     public static string OffsetHint => T("Subilo si el sonido llega antes que la imagen.", "Raise it if the sound comes before the picture.");
     public static string HotkeyTitle => T("Atajo para guardar", "Save shortcut");
     public static string HotkeyHint => T("Hacé clic en el cuadro y apretá las teclas.", "Click the box and press the keys.");

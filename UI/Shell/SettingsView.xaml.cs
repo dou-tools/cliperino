@@ -70,6 +70,7 @@ sealed partial class SettingsView : UserControl
             toggle.Unchecked += (_, _) => Changed();
         }
         foreach (var number in new[] { Seconds, Offset, MaxStorage, Bitrate }) number.ValueChanged += (_, _) => Changed();
+        foreach (var volume in new[] { PcVolume, MicVolume }) volume.ValueChanged += (_, _) => Changed();
         CaptureMode.SelectionChanged += (_, _) => UpdatePreview();
         Monitor.SelectionChanged += (_, _) => UpdatePreview();
         Quality.SelectionChanged += (_, _) => UpdateBitrate();
@@ -155,6 +156,8 @@ sealed partial class SettingsView : UserControl
         microphones.AddRange(Cliperino.Audio.AudioRecorder.ListMicrophones().Select(m => new Item(m.Name, m.Id)));
         Fill(MicDevice, microphones, s.MicrophoneDeviceId);
         Offset.Value = s.AudioOffsetMs;
+        PcVolume.Value = s.SystemVolume;
+        MicVolume.Value = s.MicrophoneVolume;
 
         Hotkey.Text = s.Hotkey;
         Fill(Feedback, [new Item(Text.NoticeScreen, FeedbackStyle.Overlay), new Item(Text.NoticeSound, FeedbackStyle.Sound)], s.Feedback);
@@ -205,6 +208,8 @@ sealed partial class SettingsView : UserControl
         s.CaptureMicrophone = Mic.IsChecked == true;
         s.MicrophoneDeviceId = Value(MicDevice) as string;
         s.AudioOffsetMs = (int)Offset.Value;
+        s.SystemVolume = (int)Math.Round(PcVolume.Value);
+        s.MicrophoneVolume = (int)Math.Round(MicVolume.Value);
         s.Hotkey = Hotkey.Text;
         s.Feedback = (FeedbackStyle)Value(Feedback)!;
         s.DiscordMegabytes = (int)Value(DiscordSize)!;
@@ -242,6 +247,10 @@ sealed partial class SettingsView : UserControl
         NoGames.Visibility = games.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         AudioSource.IsEnabled = window && SystemAudio.IsChecked == true;
         MicDevice.IsEnabled = Mic.IsChecked == true;
+        PcVolume.IsEnabled = SystemAudio.IsChecked == true;
+        MicVolume.IsEnabled = Mic.IsChecked == true;
+        PcVolumeText.Text = $"{PcVolume.Value:0} %";
+        MicVolumeText.Text = $"{MicVolume.Value:0} %";
         MaxStorage.IsEnabled = LimitStorage.IsChecked == true;
         SecondsText.Text = "= " + TrayApp.FormatDuration((int)Seconds.Value);
     }
