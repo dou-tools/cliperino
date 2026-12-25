@@ -1,6 +1,6 @@
 # Ficha de Cliperino en la Microsoft Store
 
-Las imágenes están en `publish\store\listing\` (no van al repo).
+Las imágenes están en `publish\store\listing\` (no van al repo). Las de la 1.0 quedaron en `listing\1.0\`: en el envío, borrá las capturas viejas y subí las 7 nuevas en orden.
 
 ## Precios y disponibilidad
 - Mercados: todos.
@@ -32,7 +32,7 @@ Cuestionario de IARC. Tipo de app: utilidad o productividad (no es un juego). Re
 Debería quedar para todas las edades.
 
 ## Paquetes
-Subir `publish\store\Cliperino-1.0.0.msix` (si quedó la 0.6.0 en el envío, sacala). Familia de dispositivos: Windows 10/11 Desktop.
+Subir `publish\store\Cliperino-1.1.0.msix` (si quedó el paquete anterior en el envío, sacalo). Familia de dispositivos: Windows 10/11 Desktop.
 
 ## Opciones de envío
 
@@ -48,7 +48,8 @@ Cliperino is an instant replay recorder that lives in the system tray. No accoun
 How to test:
 1. Launch Cliperino. It starts recording the screen in the background and its tray icon turns red.
 2. Press Ctrl+Alt+F10. The last 60 seconds are saved to Videos\Cliperino and a "Clip saved" notice appears at the top right of the screen.
-3. Click the notice, or right-click the tray icon and choose "Edit clip…", to open the editor and trim the clip.
+3. Click the notice, or double-click the tray icon, to open the Cliperino window with all the saved clips.
+4. Click a clip to play it. "Edit" opens the editor to trim it, and "Share on Discord" copies a smaller version to the clipboard.
 
 The package includes ffmpeg (GPL v3, license in the "licenses" folder) to encode the video. The app does not connect to the internet on its own; updates come from the Microsoft Store.
 ```
@@ -70,8 +71,11 @@ HECHO PARA JUGAR
 • Captura el sonido de toda la PC o solo el del juego (en Windows 11).
 • Con el micrófono activado, tu voz va en su propia pista para sacarla o editarla aparte.
 
+TODOS TUS CLIPS EN UN LUGAR
+Abrí Cliperino y tenés todos tus clips con miniatura, ordenados por día. Tus juegos aparecen a la izquierda para ver solo los de cada uno, y con un clic lo mirás en el reproductor.
+
 EDITÁ Y COMPARTÍ
-Hacé clic en el aviso de "Clip guardado" y se abre el editor: recortá el clip, sacá tu voz o todo el audio, cortá en el cuadro exacto y comprimilo para que entre en 10 MB o 50 MB y mandarlo por Discord.
+Tocá "Compartir en Discord" y Cliperino achica el clip a 10, 50 o 500 MB y lo copia: lo pegás en el chat con Ctrl+V. En el editor lo recortás en el cuadro exacto y subís o bajás el volumen de la PC y de tu voz por separado, escuchando la mezcla en vivo.
 
 ORDENADO
 Una carpeta por juego, con el nombre que elijas, y un límite de espacio opcional que manda los clips más viejos a la papelera. Y en modo claro u oscuro, como prefieras.
@@ -84,17 +88,20 @@ Cliperino es gratis y su código está publicado en GitHub con licencia MIT.
 ```
 
 ### Novedades de esta versión
-Si la 0.6.0 todavía no se publicó, dejalo vacío. Si ya está publicada:
 ```text
-• Ajustes renovados: cinco pestañas más claras (Captura, Audio, Clips, Avanzado y Extras) y una lista de juegos más fácil de leer.
-• Modo claro y oscuro: Cliperino sigue el tema de Windows, o lo elegís en Ajustes → Extras.
-• El editor también viene en claro y oscuro.
-• Con sonido envolvente (5.1 o 7.1), el audio ocupa hasta 4 veces menos memoria mientras graba.
+• Ventana nueva: todos tus clips con miniatura, ordenados por día, con tus juegos a la izquierda y un reproductor incluido.
+• Compartir en Discord: con un botón achica el clip a 10, 50 o 500 MB y lo copia para pegarlo en el chat.
+• Volumen de la PC y del micrófono, en Ajustes y en el editor, con la mezcla en vivo mientras reproducís.
+• Los Ajustes ahora están dentro de la ventana de Cliperino.
+• Menú de la bandeja más simple.
 ```
 
 ### Características del producto
 ```text
 Guarda los últimos segundos con una tecla, de 5 segundos a 20 minutos
+```
+```text
+Todos tus clips en una ventana, ordenados por día y por juego
 ```
 ```text
 Codifica con la placa de video: NVIDIA, AMD o Intel
@@ -109,10 +116,10 @@ Sonido de toda la PC o solo del juego
 Tu voz en su propia pista
 ```
 ```text
-Editor para recortar en el cuadro exacto
+Editor para recortar en el cuadro exacto y ajustar el volumen de cada pista
 ```
 ```text
-Comprime clips a 10 MB o 50 MB para Discord
+Compartí en Discord con un botón: 10, 50 o 500 MB
 ```
 ```text
 Una carpeta por juego y límite de espacio opcional
@@ -132,19 +139,27 @@ Gratis y de código abierto
    ```text
    Apretás Ctrl+Alt+F10 y se guarda lo que acaba de pasar.
    ```
-2. `es\2-editor.png`
+2. `es\2-library.png`
    ```text
-   Recortá el clip y comprimilo para que entre en Discord.
+   Todos tus clips en un lugar, ordenados por día y por juego.
    ```
-3. `es\3-mic.png`
+3. `es\3-discord.png`
    ```text
-   Tu voz va en su propia pista: sacala con un clic.
+   Compartí en Discord con un botón: queda copiado para pegarlo con Ctrl+V.
    ```
-4. `es\4-settings.png`
+4. `es\4-editor.png`
+   ```text
+   Recortá el clip y ajustá el volumen de la PC y de tu voz por separado.
+   ```
+5. `es\5-settings.png`
    ```text
    Elegí qué grabar: solo el juego o la pantalla entera, con vista previa en vivo.
    ```
-5. `es\5-light.png`
+6. `es\6-audio.png`
+   ```text
+   Elegí qué se escucha en el clip y a qué volumen.
+   ```
+7. `es\7-light.png`
    ```text
    En modo claro u oscuro: sigue a tu Windows o elegís vos.
    ```
@@ -234,8 +249,11 @@ MADE FOR GAMING
 • Captures the sound of the whole PC or just the game (on Windows 11).
 • With the microphone on, your voice gets its own track so you can remove it or edit it separately.
 
+ALL YOUR CLIPS IN ONE PLACE
+Open Cliperino and all your clips are there with thumbnails, sorted by day. Your games are listed on the left to see only theirs, and one click plays a clip in the built-in player.
+
 EDIT AND SHARE
-Click the "Clip saved" notice to open the editor: trim the clip, remove your voice or all the audio, cut on the exact frame and compress it to fit in 10 MB or 50 MB to send it on Discord.
+Hit "Share on Discord" and Cliperino shrinks the clip to 10, 50 or 500 MB and copies it: paste it in the chat with Ctrl+V. In the editor you trim it on the exact frame and turn the PC and your voice up or down separately, hearing the mix live.
 
 TIDY
 One folder per game, named the way you want, and an optional space limit that sends the oldest clips to the Recycle Bin. And in light or dark mode, whichever you like.
@@ -248,17 +266,20 @@ Cliperino is free and its source code is published on GitHub under the MIT licen
 ```
 
 ### What's new in this version
-If 0.6.0 hasn't been published yet, leave it empty. If it's already out:
 ```text
-• Redesigned settings: five clearer tabs (Capture, Audio, Clips, Advanced and Extras) and an easier-to-read game list.
-• Light and dark mode: Cliperino follows the Windows theme, or you pick one in Settings → Extras.
-• The editor comes in light and dark too.
-• With surround sound (5.1 or 7.1), audio takes up to 4 times less memory while recording.
+• New window: all your clips with thumbnails, sorted by day, with your games on the left and a built-in player.
+• Share on Discord: one button shrinks the clip to 10, 50 or 500 MB and copies it to paste in the chat.
+• PC and microphone volume, in Settings and in the editor, with a live mix while it plays.
+• Settings are now part of the Cliperino window.
+• Simpler tray menu.
 ```
 
 ### Product features
 ```text
 Saves the last few seconds with one key, from 5 seconds to 20 minutes
+```
+```text
+All your clips in one window, sorted by day and by game
 ```
 ```text
 Encodes on your graphics card: NVIDIA, AMD or Intel
@@ -273,10 +294,10 @@ Sound from the whole PC or just the game
 Your voice on its own track
 ```
 ```text
-Editor to trim on the exact frame
+Editor to trim on the exact frame and set the volume of each track
 ```
 ```text
-Compresses clips to 10 MB or 50 MB for Discord
+Share on Discord with one button: 10, 50 or 500 MB
 ```
 ```text
 One folder per game and an optional space limit
@@ -296,19 +317,27 @@ Free and open source
    ```text
    Press Ctrl+Alt+F10 and what just happened is saved.
    ```
-2. `en\2-editor.png`
+2. `en\2-library.png`
    ```text
-   Trim the clip and compress it to fit on Discord.
+   All your clips in one place, sorted by day and by game.
    ```
-3. `en\3-mic.png`
+3. `en\3-discord.png`
    ```text
-   Your voice gets its own track: remove it in one click.
+   Share on Discord with one button: it's copied, ready to paste with Ctrl+V.
    ```
-4. `en\4-settings.png`
+4. `en\4-editor.png`
+   ```text
+   Trim the clip and set the PC and voice volume separately.
+   ```
+5. `en\5-settings.png`
    ```text
    Choose what to record: just the game or the whole screen, with a live preview.
    ```
-5. `en\5-light.png`
+6. `en\6-audio.png`
+   ```text
+   Choose what you hear in the clip and how loud.
+   ```
+7. `en\7-light.png`
    ```text
    Light or dark mode: it follows Windows or you pick.
    ```
