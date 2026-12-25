@@ -12,6 +12,7 @@ sealed partial class PlayerView : UserControl
 {
     const double CornerRadius = 14;
     const double SeekStep = 5;
+    const double DefaultVolume = 0.8;
     const string PlayIcon = "\uE768";
     const string PauseIcon = "\uE769";
     const string VolumeIcon = "\uE767";
@@ -24,6 +25,7 @@ sealed partial class PlayerView : UserControl
     bool playing;
     bool dragging;
     bool updating;
+    double unmutedVolume = DefaultVolume;
 
     public event Action? Back;
     public event Action? Deleted;
@@ -98,13 +100,19 @@ sealed partial class PlayerView : UserControl
         VolumeBar.ValueChanged += (_, _) =>
         {
             Media.Volume = VolumeBar.Value;
-            Media.IsMuted = false;
             VolumeGlyph.Text = VolumeBar.Value > 0 ? VolumeIcon : MuteIcon;
         };
         MuteButton.Click += (_, _) =>
         {
-            Media.IsMuted = !Media.IsMuted;
-            VolumeGlyph.Text = Media.IsMuted ? MuteIcon : VolumeIcon;
+            if (VolumeBar.Value > 0)
+            {
+                unmutedVolume = VolumeBar.Value;
+                VolumeBar.Value = 0;
+            }
+            else
+            {
+                VolumeBar.Value = unmutedVolume > 0 ? unmutedVolume : DefaultVolume;
+            }
         };
         ticker.Tick += (_, _) =>
         {
